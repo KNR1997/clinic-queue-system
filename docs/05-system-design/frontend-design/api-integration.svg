@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="630" viewBox="0 0 1120 630" role="img" aria-labelledby="title desc">
+  <title id="title">Booking a slot through the React API client</title>
+  <desc id="desc">The patient dashboard calls useBooking. The TypeScript client posts the selected doctor and slot to FastAPI. A 201 response confirms ticket 42. On a 409 conflict, the form keeps the doctor and date and the hook reloads available times.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#496979"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 18px "Segoe UI", sans-serif; text-anchor: middle; fill: #163347 }
+    .actor rect { fill: #173c51 }
+    .actor text { font-size: 20px; font-weight: 600; fill: white }
+    .actor .hint { font-size: 16px; font-weight: 400; fill: #e1eff4 }
+    .lane { stroke: #819ca9; stroke-width: 1.5; stroke-dasharray: 5 5 }
+    .message { fill: none; stroke: #496979; stroke-width: 2; marker-end: url(#arrow) }
+    .reply { stroke-dasharray: 7 4 }
+    .code { font: 600 17px Consolas, monospace }
+    .outcome { font-weight: 600 }
+  </style>
+  <rect width="1120" height="630" fill="white"/>
+  <rect x="18" y="239" width="1084" height="144" rx="9" fill="#f0faf7" stroke="#72aa9d"/>
+  <rect x="18" y="400" width="1084" height="212" rx="9" fill="#f2f6f9" stroke="#9bb3c0"/>
+  <g class="lane">
+    <path d="M136 84V606"/>
+    <path d="M392 84V606"/>
+    <path d="M648 84V606"/>
+    <path d="M944 84V606"/>
+  </g>
+  <g class="actor">
+    <rect x="18" y="16" width="236" height="68" rx="8"/>
+    <text x="136" y="45">PatientDashboard</text>
+    <text class="hint" x="136" y="68">BookingForm</text>
+    <rect x="274" y="16" width="236" height="68" rx="8"/>
+    <text x="392" y="45">useBooking</text>
+    <text class="hint" x="392" y="68">React hook</text>
+    <rect x="530" y="16" width="236" height="68" rx="8"/>
+    <text x="648" y="45">TypeScript client</text>
+    <text class="hint" x="648" y="68">fetch</text>
+    <rect x="786" y="16" width="316" height="68" rx="8"/>
+    <text x="944" y="45">FastAPI</text>
+    <text class="hint" x="944" y="68">Booking and schedule endpoints</text>
+  </g>
+  <g id="request">
+    <text x="264" y="115">Confirm selected slot</text>
+    <path class="message" d="M136 126H390"/>
+    <text class="code" x="520" y="151">bookAppointment</text>
+    <path class="message" d="M392 162H646"/>
+    <text class="code" x="796" y="187">POST /api/appointments</text>
+    <path class="message" d="M648 198H942"/>
+    <text class="code" x="796" y="221">doctor_id, slot_time</text>
+  </g>
+  <g id="booked">
+    <rect x="29" y="250" width="214" height="36" rx="6" fill="#d4f1e8"/>
+    <text class="outcome" x="136" y="274">201 · Booking saved</text>
+    <text class="code" x="796" y="269">ticket_id, number, state</text>
+    <path class="message reply" d="M944 280H650"/>
+    <text x="520" y="309">Return booked ticket</text>
+    <path class="message reply" d="M648 320H394"/>
+    <text x="264" y="349">Show “Ticket 42 booked”</text>
+    <path class="message reply" d="M392 360H138"/>
+  </g>
+  <g id="conflict">
+    <rect x="29" y="411" width="214" height="36" rx="6" fill="#dbe8f0"/>
+    <text class="outcome" x="136" y="435">409 · Slot taken</text>
+    <text x="796" y="430">Another patient booked first</text>
+    <path class="message reply" d="M944 441H650"/>
+    <text x="520" y="468">Report the conflict</text>
+    <path class="message reply" d="M648 479H394"/>
+    <text x="264" y="506">Clear only the time</text>
+    <path class="message reply" d="M392 517H138"/>
+    <text x="520" y="544">Reload available slots</text>
+    <path class="message" d="M392 555H646"/>
+    <text x="796" y="582">GET slots for the same date</text>
+    <path class="message" d="M648 593H942"/>
+  </g>
+</svg>

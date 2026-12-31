@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="834" viewBox="0 0 1170 834" role="img" aria-labelledby="title desc">
+  <title id="title">Clinic Queue System — Service and repository classes</title>
+  <desc id="desc">BookingService depends on ScheduleService and QueueService. QueueService uses QueueRepository, WaitEstimateService and LiveUpdateService. Each data service has a repository. LiveUpdateService uses the PublicCall schema for the waiting room display.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l10 5-10 5" fill="none" stroke="#345667" stroke-width="1.8"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 16px Consolas, monospace; fill: #163347 }
+    .title { font: 650 20px "Segoe UI", sans-serif; text-anchor: middle }
+    .header { fill: #eaf1f5 }
+    .feature .header { fill: #d9f3e9 }
+    .feature .title { fill: #006654 }
+    .outline { stroke: #668393; stroke-width: 1.5; fill: none }
+    .feature .outline { stroke: #218070 }
+    .operation { fill: #006654 }
+    .dependency path { stroke: #345667; stroke-width: 1.8; stroke-dasharray: 6 4; fill: none; marker-end: url(#arrow) }
+  </style>
+  <rect width="1170" height="834" fill="white"/>
+  <g id="ScheduleService" transform="translate(16 20)">
+    <rect class="header" width="332" height="40"/>
+    <path class="outline" d="M0 0H332V120H0ZM0 40H332"/>
+    <text class="title" x="166" y="27">ScheduleService</text>
+    <text class="operation" x="14" y="65">+ set_hours(doctor, periods)</text>
+    <text class="operation" x="14" y="87">+ free_slots(doctor, date)</text>
+    <text class="operation" x="14" y="109">+ is_available(doctor, slot): bool</text>
+  </g>
+  <g id="BookingService" class="feature" transform="translate(419 31)">
+    <rect class="header" width="332" height="40"/>
+    <path class="outline" d="M0 0H332V98H0ZM0 40H332"/>
+    <text class="title" x="166" y="27">BookingService</text>
+    <text class="operation" x="14" y="65">+ book(patient, doctor, slot)</text>
+    <text class="operation" x="14" y="87">+ cancel(ticket_id)</text>
+  </g>
+  <g id="BookingRepository" transform="translate(822 31)">
+    <rect class="header" width="332" height="40"/>
+    <path class="outline" d="M0 0H332V98H0ZM0 40H332"/>
+    <text class="title" x="166" y="27">BookingRepository</text>
+    <text class="operation" x="14" y="65">+ save(appointment: Appointment)</text>
+    <text class="operation" x="14" y="87">+ release_slot(ticket_id)</text>
+  </g>
+  <g id="ScheduleRepository" transform="translate(16 212)">
+    <rect class="header" width="332" height="40"/>
+    <path class="outline" d="M0 0H332V98H0ZM0 40H332"/>
+    <text class="title" x="166" y="27">ScheduleRepository</text>
+    <text class="operation" x="14" y="65">+ periods_for(doctor, weekday)</text>
+    <text class="operation" x="14" y="87">+ save_periods(doctor, periods)</text>
+  </g>
+  <g id="QueueService" class="feature" transform="translate(419 189)">
+    <rect class="header" width="332" height="40"/>
+    <path class="outline" d="M0 0H332V296H0ZM0 40H332"/>
+    <text class="title" x="166" y="27">QueueService</text>
+    <text class="operation" x="14" y="65">+ new_ticket(patient, doctor, day)</text>
+    <text class="operation" x="14" y="87">+ check_in(ticket_id)</text>
+    <text class="operation" x="14" y="109">+ add_walk_in(patient, doctor)</text>
+    <text class="operation" x="14" y="131">+ mark_urgent(ticket_id, reason)</text>
+    <text class="operation" x="14" y="153">+ call_next(doctor): Ticket [0..1]</text>
+    <text class="operation" x="14" y="175">+ record_miss(ticket_id)</text>
+    <text class="operation" x="14" y="197">+ start_visit(ticket_id)</text>
+    <text class="operation" x="14" y="219">+ finish_visit(ticket_id)</text>
+    <text class="operation" x="14" y="241">+ cancel_ticket(ticket_id)</text>
+    <text class="operation" x="14" y="263">+ mark_no_shows(now)</text>
+    <text class="operation" x="14" y="285">+ transfer(ticket_id, doctor)</text>
+  </g>
+  <g id="QueueRepository" transform="translate(822 179)">
+    <rect class="header" width="332" height="40"/>
+    <path class="outline" d="M0 0H332V164H0ZM0 40H332"/>
+    <text class="title" x="166" y="27">QueueRepository</text>
+    <text class="operation" x="14" y="65">+ lock_queue(doctor, date)</text>
+    <text class="operation" x="14" y="87">+ waiting_tickets(doctor, date)</text>
+    <text class="operation" x="14" y="109">+ save(ticket: Ticket)</text>
+    <text class="operation" x="14" y="131">+ append_event(event: QueueEvent)</text>
+    <text class="operation" x="14" y="153">+ get_limits(): list[Setting]</text>
+  </g>
+  <g id="WaitEstimateService" transform="translate(16 386)">
+    <rect class="header" width="332" height="40"/>
+    <path class="outline" d="M0 0H332V98H0ZM0 40H332"/>
+    <text class="title" x="166" y="27">WaitEstimateService</text>
+    <text class="operation" x="14" y="65">+ estimate(ticket: Ticket): int</text>
+    <text class="operation" x="14" y="87">+ recalculate(doctor)</text>
+  </g>
+  <g id="LiveUpdateService" transform="translate(822 386)">
+    <rect class="header" width="332" height="40"/>
+    <path class="outline" d="M0 0H332V120H0ZM0 40H332"/>
+    <text class="title" x="166" y="27">LiveUpdateService</text>
+    <text class="operation" x="14" y="65">+ publish_tickets(patient)</text>
+    <text class="operation" x="14" y="87">+ publish_queue(doctor)</text>
+    <text class="operation" x="14" y="109">+ publish_calls(calls)</text>
+  </g>
+  <g id="WaitEstimateRepository" transform="translate(16 595)">
+    <rect class="header" width="332" height="40"/>
+    <path class="outline" d="M0 0H332V98H0ZM0 40H332"/>
+    <text class="title" x="166" y="27">WaitEstimateRepository</text>
+    <text class="operation" x="14" y="65">+ recent_durations(doctor, limit)</text>
+    <text class="operation" x="14" y="87">+ save(estimate: WaitEstimate)</text>
+  </g>
+  <g id="AccountService" transform="translate(419 546)">
+    <rect class="header" width="332" height="40"/>
+    <path class="outline" d="M0 0H332V120H0ZM0 40H332"/>
+    <text class="title" x="166" y="27">AccountService</text>
+    <text class="operation" x="14" y="65">+ register_patient(details)</text>
+    <text class="operation" x="14" y="87">+ sign_in(email, password)</text>
+    <text class="operation" x="14" y="109">+ deactivate(user_id)</text>
+  </g>
+  <g id="AccountRepository" transform="translate(419 718)">
+    <rect class="header" width="332" height="40"/>
+    <path class="outline" d="M0 0H332V98H0ZM0 40H332"/>
+    <text class="title" x="166" y="27">AccountRepository</text>
+    <text class="operation" x="14" y="65">+ by_email(email): User [0..1]</text>
+    <text class="operation" x="14" y="87">+ save(user: User)</text>
+  </g>
+  <g id="PublicCall" transform="translate(822 595)">
+    <rect class="header" width="332" height="40"/>
+    <path class="outline" d="M0 0H332V98H0ZM0 40H332"/>
+    <text class="title" x="166" y="27">PublicCall</text>
+    <text x="14" y="65">number: int</text>
+    <text x="14" y="87">room: str</text>
+  </g>
+  <g class="dependency">
+    <path id="BookingService-to-ScheduleService" d="M419 88H350"/>
+    <path id="BookingService-to-BookingRepository" d="M751 88H820"/>
+    <path id="BookingService-to-QueueService" d="M585 129V187"/>
+    <path id="ScheduleService-to-ScheduleRepository" d="M182 140V210"/>
+    <path id="QueueService-to-QueueRepository" d="M751 254H820"/>
+    <path id="QueueService-to-WaitEstimateService" d="M419 443H350"/>
+    <path id="QueueService-to-LiveUpdateService" d="M751 443H820"/>
+    <path id="WaitEstimateService-to-WaitEstimateRepository" d="M182 484V593"/>
+    <path id="LiveUpdateService-to-PublicCall" d="M988 506V593"/>
+    <path id="AccountService-to-AccountRepository" d="M585 666V716"/>
+  </g>
+</svg>

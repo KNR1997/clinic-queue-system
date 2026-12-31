@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">Main staff controls by role</title>
+  <desc id="desc">Reception can check in ticket 42 or add a walk-in. The doctor sees the ordered queue and a Call next button. The administrator sets two Monday working periods with a lunch break.</desc>
+  <style>
+    text { font: 16px "Segoe UI", sans-serif; fill: #163347 }
+    .role { font-weight: 650; fill: #006654 }
+    .title { font-size: 22px; font-weight: 700 }
+    .label { font-size: 14px; fill: #425c6d; font-weight: 600 }
+    .bold { font-weight: 650 }
+    .button { text-anchor: middle; fill: white; font-weight: 600 }
+    .field { fill: white; stroke: #8198a4 }
+    .line { fill: none; stroke: #486674; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  </style>
+  <defs>
+    <rect id="panel" y="54" width="292" height="282" rx="12" fill="white" stroke="#9eb3bd"/>
+    <rect id="button" x="16" y="280" width="260" height="40" rx="7" fill="#006654"/>
+  </defs>
+  <rect width="960" height="360" fill="#eff4f6" rx="14"/>
+  <g transform="translate(24 0)">
+    <text x="2" y="34" class="role">Receptionist</text>
+    <use href="#panel"/>
+    <text x="16" y="90" class="title">Today’s arrivals</text>
+    <rect x="16" y="107" width="260" height="36" rx="6" class="field"/>
+    <text x="28" y="131">Dr Silva</text>
+    <path class="line" d="M250 122l5 5 5-5"/>
+    <text x="18" y="169" class="label">Ticket</text>
+    <text x="90" y="169" class="label">Visit</text>
+    <path d="M16 178h260M16 224h260" stroke="#cad8df"/>
+    <text x="18" y="207" class="bold">42</text>
+    <text x="90" y="207">10:00</text>
+    <rect x="184" y="185" width="92" height="32" rx="6" fill="#def5ee" stroke="#006654"/>
+    <text x="230" y="207" text-anchor="middle" class="role">Check in</text>
+    <text x="18" y="252" class="bold">43</text>
+    <text x="90" y="252">Walk-in</text>
+    <text x="230" y="252" text-anchor="middle">Waiting</text>
+    <use href="#button"/>
+    <text x="146" y="306" class="button">+ Add walk-in</text>
+  </g>
+  <g transform="translate(334 0)">
+    <text x="2" y="34" class="role">Doctor</text>
+    <use href="#panel"/>
+    <text x="16" y="90" class="title">My queue</text>
+    <text x="276" y="89" text-anchor="end" class="role">3 waiting</text>
+    <text x="24" y="130" class="label">Position</text>
+    <text x="117" y="130" class="label">Ticket</text>
+    <text x="207" y="130" class="label">Visit</text>
+    <rect x="16" y="142" width="260" height="40" rx="5" fill="#def5ee"/>
+    <text x="24" y="168" class="role">Next</text>
+    <text x="117" y="168" class="bold">42</text>
+    <text x="207" y="168">10:00</text>
+    <text x="24" y="209">2nd</text>
+    <text x="117" y="209" class="bold">43</text>
+    <text x="207" y="209">Walk-in</text>
+    <path d="M16 223h260" stroke="#cad8df"/>
+    <text x="24" y="251">3rd</text>
+    <text x="117" y="251" class="bold">48</text>
+    <text x="207" y="251">10:30</text>
+    <use href="#button"/>
+    <text x="146" y="306" class="button">Call next</text>
+  </g>
+  <g transform="translate(644 0)">
+    <text x="2" y="34" class="role">Administrator</text>
+    <use href="#panel"/>
+    <text x="16" y="90" class="title">Weekly hours</text>
+    <text x="16" y="118" class="bold">Dr Silva · Monday</text>
+    <text x="16" y="147" class="label">Start</text>
+    <text x="154" y="147" class="label">End</text>
+    <g class="field">
+      <rect x="16" y="155" width="122" height="33" rx="5"/>
+      <rect x="154" y="155" width="122" height="33" rx="5"/>
+      <rect x="16" y="196" width="122" height="33" rx="5"/>
+      <rect x="154" y="196" width="122" height="33" rx="5"/>
+    </g>
+    <text x="28" y="177">09:00</text>
+    <text x="166" y="177">12:00</text>
+    <text x="28" y="218">13:00</text>
+    <text x="166" y="218">16:00</text>
+    <text x="16" y="258">Slot length</text>
+    <rect x="154" y="237" width="122" height="32" rx="5" class="field"/>
+    <text x="166" y="258">15 min</text>
+    <path class="line" d="M250 251l5 5 5-5"/>
+    <use href="#button"/>
+    <text x="146" y="306" class="button">Save schedule</text>
+  </g>
+</svg>

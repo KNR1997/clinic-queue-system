@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="694" viewBox="0 0 1120 694" role="img" aria-labelledby="title desc">
+  <title id="title">Clinic Queue System — Routing and navigation</title>
+  <desc id="desc">Home and dashboard links check the session. Signed-out users visit sign-in, where they can register or reset a password. RoleGate sends each user to their own dashboard. Sign-out and expiry return to sign-in. The public waiting room opens directly. Unknown pages link home.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#496979"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 17px "Segoe UI", sans-serif; text-anchor: middle; fill: #163347 }
+    .heading, .name { font-weight: 600; font-size: 20px }
+    .url { font: 600 18px Consolas, monospace; fill: #214e65 }
+    .label { font-size: 16px; font-weight: 600; fill: #365569 }
+    .links { stroke: #496979; stroke-width: 2; stroke-linejoin: round; fill: none }
+    .links path { marker-end: url(#arrow) }
+    .both { marker-start: url(#arrow) }
+    .return { stroke-dasharray: 7 5 }
+    .step { fill: #eaf1f5; stroke: #668393; stroke-width: 1.5 }
+    .form { fill: white; stroke: #668393; stroke-width: 1.5 }
+    .public { fill: #def5ee; stroke: #218070; stroke-width: 1.5 }
+    .card { fill: #f4f7f9; stroke: #9db0ba; stroke-width: 1.5 }
+    .name, #dashboards .url, #sign-in text { fill: white }
+    #display .url { fill: #155c50 }
+  </style>
+  <rect width="1120" height="694" fill="white"/>
+
+  <g class="links">
+    <path d="M560 99V139"/>
+    <path d="M445 196H315"/>
+    <path class="both" d="M184 101V157"/>
+    <path class="both" d="M184 235V291"/>
+    <path d="M313 218H355V330H438"/>
+    <path d="M560 251V291"/>
+    <path d="M945 99V139"/>
+    <polyline points="560,367 560,405 177,405"/>
+    <polyline points="560,405 978,405"/>
+    <path d="M177 405V437"/>
+    <path d="M444 405V437"/>
+    <path d="M711 405V437"/>
+    <path d="M978 405V437"/>
+    <path class="return" d="M55 641H21V196H53"/>
+  </g>
+
+  <g id="entry">
+    <rect class="step" x="403" y="25" width="314" height="74" rx="9"/>
+    <text class="heading" x="560" y="55">Open the clinic site</text>
+    <text x="560" y="81">Home (/) or a dashboard link</text>
+    <path class="step" d="M560 141L675 196L560 251L445 196Z"/>
+    <text class="heading" x="560" y="203">Signed in?</text>
+    <text class="label" x="380" y="182">No</text>
+    <text class="label" x="588" y="276">Yes</text>
+  </g>
+
+  <g id="register">
+    <rect class="form" x="55" y="25" width="258" height="74" rx="9"/>
+    <text class="heading" x="184" y="55">Register as a patient</text>
+    <text class="url" x="184" y="81">/register</text>
+  </g>
+  <g id="sign-in">
+    <rect x="55" y="159" width="258" height="74" rx="9" fill="#173c51"/>
+    <text class="heading" x="184" y="189">Sign in</text>
+    <text class="url" x="184" y="215">/sign-in</text>
+  </g>
+  <g id="reset-password">
+    <rect class="form" x="55" y="293" width="258" height="74" rx="9"/>
+    <text class="heading" x="184" y="323">Reset password</text>
+    <text class="url" x="184" y="349">/reset-password</text>
+  </g>
+
+  <g id="role-gate">
+    <text class="label" x="397" y="316">Success</text>
+    <rect class="step" x="440" y="293" width="240" height="74" rx="9"/>
+    <text class="heading" x="560" y="323">RoleGate</text>
+    <text x="560" y="349">Use the signed-in role</text>
+  </g>
+
+  <g id="display">
+    <rect class="public" x="790" y="25" width="310" height="74" rx="9"/>
+    <text class="heading" x="945" y="55">Open the public screen</text>
+    <text class="url" x="945" y="81">/waiting-room</text>
+    <text class="label" x="1025" y="125">No sign-in</text>
+    <rect class="public" x="790" y="141" width="310" height="103" rx="9"/>
+    <text class="heading" x="945" y="172">Waiting room display</text>
+    <text x="945" y="200">Called ticket numbers</text>
+    <text x="945" y="223">and rooms only</text>
+  </g>
+  <g id="unknown">
+    <rect class="card" x="790" y="275" width="310" height="92" rx="9"/>
+    <text class="heading" x="945" y="303">Unknown path</text>
+    <text x="945" y="328">Page not found</text>
+    <text x="945" y="351">Return home → /</text>
+  </g>
+
+  <g id="dashboards">
+    <g id="patient" transform="translate(55 439)">
+      <rect class="card" width="244" height="146" rx="9"/>
+      <path d="M0 9Q0 0 9 0H235Q244 0 244 9V75H0Z" fill="#173c51"/>
+      <text class="name" x="122" y="29">Patient</text>
+      <text class="url" x="122" y="55">/patient</text>
+      <text x="122" y="103">Book or cancel a slot</text>
+      <text x="122" y="127">Track my ticket</text>
+    </g>
+    <g id="reception" transform="translate(322 439)">
+      <rect class="card" width="244" height="146" rx="9"/>
+      <path d="M0 9Q0 0 9 0H235Q244 0 244 9V75H0Z" fill="#173c51"/>
+      <text class="name" x="122" y="29">Receptionist</text>
+      <text class="url" x="122" y="55">/reception</text>
+      <text x="122" y="103">Select a doctor</text>
+      <text x="122" y="127">Check in arrivals</text>
+    </g>
+    <g id="doctor" transform="translate(589 439)">
+      <rect class="card" width="244" height="146" rx="9"/>
+      <path d="M0 9Q0 0 9 0H235Q244 0 244 9V75H0Z" fill="#173c51"/>
+      <text class="name" x="122" y="29">Doctor</text>
+      <text class="url" x="122" y="55">/doctor</text>
+      <text x="122" y="103">Call next</text>
+      <text x="122" y="127">Start and finish visits</text>
+    </g>
+    <g id="admin" transform="translate(856 439)">
+      <rect class="card" width="244" height="146" rx="9"/>
+      <path d="M0 9Q0 0 9 0H235Q244 0 244 9V75H0Z" fill="#173c51"/>
+      <text class="name" x="122" y="29">Administrator</text>
+      <text class="url" x="122" y="55">/admin</text>
+      <text x="122" y="103">Manage staff</text>
+      <text x="122" y="127">Edit schedules</text>
+    </g>
+  </g>
+  <g id="sign-out">
+    <rect class="step" x="55" y="607" width="1045" height="68" rx="9"/>
+    <text class="heading" x="577" y="635">Sign-out or session expiry on any dashboard</text>
+    <text x="577" y="659">Close live updates, clear private data and return to sign-in.</text>
+  </g>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="690" viewBox="0 0 1040 690" role="img" aria-labelledby="title desc">
+  <title id="title">Clinic Queue System — Component Diagram</title>
+  <desc id="desc">React uses FastAPI routers for requests and live subscriptions. The routers use accounts, schedules, bookings, queues and live updates. Bookings depends on schedules and queues. Queues uses wait estimates and live updates. SQLAlchemy repositories provide access to PostgreSQL.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l10 5-10 5" fill="none" stroke="#345667" stroke-width="1.8"/>
+    </marker>
+    <g id="component" stroke="#336777" stroke-width="1.5" fill="white">
+      <rect x="4" width="15" height="19"/>
+      <rect y="4" width="8" height="4"/>
+      <rect y="11" width="8" height="4"/>
+    </g>
+    <g id="module">
+      <rect width="168" height="90" class="box"/>
+      <use href="#component" x="137" y="7"/>
+    </g>
+  </defs>
+  <style>
+    text { font: 16px "Segoe UI", sans-serif; fill: #365569; text-anchor: middle }
+    .title { font-size: 20px; font-weight: 650; fill: #13354a }
+    .heading { font-size: 21px; font-weight: 700; fill: #006654; text-anchor: start }
+    .box { fill: white; stroke: #6b8999; stroke-width: 1.5 }
+    .layer { fill: #e1f5ef; stroke: #218070; stroke-width: 1.5 }
+    .uses path { stroke: #345667; stroke-width: 1.8; stroke-dasharray: 6 4; fill: none; marker-end: url(#arrow) }
+  </style>
+  <rect width="1040" height="690" fill="white"/>
+  <rect x="225" y="12" width="590" height="78" class="box"/>
+  <use href="#component" x="783" y="24"/>
+  <text x="520" y="44" class="title">React.js + TypeScript</text>
+  <text x="520" y="70">Patient portal · Staff dashboards · Waiting room display</text>
+
+  <rect x="16" y="152" width="1008" height="412" rx="10" fill="#eff5f7" stroke="#91adb9" stroke-width="1.5"/>
+  <text x="42" y="185" class="heading">FastAPI backend</text>
+  <rect x="42" y="204" width="759" height="80" class="layer"/>
+  <use href="#component" x="769" y="216"/>
+  <text x="421" y="237" class="title">API routers</text>
+  <text x="421" y="263">Session permissions · Pydantic request and response schemas</text>
+  <rect x="830" y="204" width="168" height="80" class="box"/>
+  <use href="#component" x="967" y="211"/>
+  <text x="914" y="250" class="title">Live updates</text>
+  <text x="914" y="273">SSE streams</text>
+
+  <g transform="translate(0 350)">
+    <use href="#module" x="42"/>
+    <text x="126" y="47" class="title">Accounts</text>
+    <text x="126" y="72">Users and roles</text>
+    <use href="#module" x="239"/>
+    <text x="323" y="47" class="title">Schedules</text>
+    <text x="323" y="72">Hours and breaks</text>
+    <use href="#module" x="436"/>
+    <text x="520" y="47" class="title">Bookings</text>
+    <text x="520" y="72">Slot reservations</text>
+    <use href="#module" x="633"/>
+    <text x="717" y="47" class="title">Queues</text>
+    <text x="717" y="72">Order and state</text>
+    <use href="#module" x="830"/>
+    <text x="914" y="47" class="title">Wait estimates</text>
+    <text x="914" y="72">Predicted minutes</text>
+  </g>
+
+  <rect x="42" y="488" width="956" height="54" class="layer"/>
+  <use href="#component" x="966" y="505"/>
+  <text x="520" y="522" class="title">SQLAlchemy repositories</text>
+  <rect x="350" y="609" width="340" height="68" class="box"/>
+  <text x="520" y="635">«database»</text>
+  <text x="520" y="661" class="title">PostgreSQL</text>
+
+  <g class="uses">
+    <path d="M520 90V202"/>
+    <path d="M801 244H828"/>
+    <path d="M126 284V348"/>
+    <path d="M323 284V348"/>
+    <path d="M520 284V348"/>
+    <path d="M690 284V348"/>
+    <path d="M436 395H409"/>
+    <path d="M604 395H631"/>
+    <path d="M801 395H828"/>
+    <path d="M764 350V321H914V286"/>
+    <path d="M126 440V486"/>
+    <path d="M323 440V486"/>
+    <path d="M520 440V486"/>
+    <path d="M717 440V486"/>
+    <path d="M914 440V486"/>
+    <path d="M520 542V607"/>
+  </g>
+  <text x="536" y="125" style="text-anchor:start">HTTPS requests and SSE subscriptions</text>
+  <text x="839" y="312">After commit</text>
+  <text x="536" y="592" style="text-anchor:start">SQL</text>
+</svg>

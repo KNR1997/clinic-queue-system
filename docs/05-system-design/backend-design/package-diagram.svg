@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="564" viewBox="0 0 1060 564" role="img" aria-labelledby="title desc">
+  <title id="title">Clinic Queue System — FastAPI package diagram</title>
+  <desc id="desc">The app package contains six features and a shared db package. Bookings uses schedules and queues. Queues uses wait_estimates and live_updates. Accounts, schedules, bookings, queues and wait_estimates use db. The expanded queues package contains router.py, schemas.py, service.py and repository.py.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l10 5-10 5" fill="none" stroke="#345667" stroke-width="1.8"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 17px "Segoe UI", sans-serif; fill: #365569 }
+    .name { font: bold 19px Consolas, monospace; fill: #13354a }
+    .file { font: bold 17px Consolas, monospace; fill: #006654 }
+    .package { fill: white; stroke: #6b8999; stroke-width: 1.5 }
+    .accent { fill: #e1f5ef; stroke: #218070; stroke-width: 1.5 }
+    .uses path { stroke: #345667; stroke-width: 1.8; stroke-dasharray: 6 4; fill: none; marker-end: url(#arrow) }
+  </style>
+  <rect width="1060" height="564" fill="white"/>
+  <g id="app">
+    <path d="M16 14H115L130 29V50H1044V548H16ZM16 50H130" fill="#eff5f7" stroke="#91adb9" stroke-width="1.5"/>
+    <text x="38" y="39" class="name">app</text>
+    <text x="40" y="85" class="file">main.py</text>
+    <text x="132" y="85">Creates the FastAPI application and registers the routers.</text>
+
+    <g id="bookings" transform="translate(100 112)">
+      <path class="package" d="M0 0H114L126 12V34H300V100H0ZM0 34H126"/>
+      <text x="14" y="24" class="name">bookings</text>
+      <text x="16" y="73">Reserve and cancel appointments</text>
+    </g>
+    <g id="accounts" transform="translate(40 268)">
+      <path class="package" d="M0 0H114L126 12V34H182V100H0ZM0 34H126"/>
+      <text x="14" y="24" class="name">accounts</text>
+      <text x="16" y="73">Sign-in and roles</text>
+    </g>
+    <g id="schedules" transform="translate(272 268)">
+      <path class="package" d="M0 0H126L138 12V34H182V100H0ZM0 34H138"/>
+      <text x="14" y="24" class="name">schedules</text>
+      <text x="16" y="73">Hours and breaks</text>
+    </g>
+    <g id="queues" transform="translate(510 112)">
+      <path class="accent" d="M0 0H91L103 12V34H244V256H0ZM0 34H103"/>
+      <text x="14" y="24" class="name">queues</text>
+      <text x="16" y="62" class="file">router.py</text>
+      <text x="16" y="83">Queue endpoints</text>
+      <text x="16" y="114" class="file">schemas.py</text>
+      <text x="16" y="135">Pydantic input and output</text>
+      <text x="16" y="166" class="file">service.py</text>
+      <text x="16" y="187">Rules and transactions</text>
+      <text x="16" y="218" class="file">repository.py</text>
+      <text x="16" y="239">Ticket and event queries</text>
+    </g>
+    <g id="live_updates" transform="translate(810 112)">
+      <path class="package" d="M0 0H156L168 12V34H210V100H0ZM0 34H168"/>
+      <text x="14" y="24" class="name">live_updates</text>
+      <text x="16" y="73">Server-Sent Events</text>
+    </g>
+    <g id="wait_estimates" transform="translate(810 268)">
+      <path class="package" d="M0 0H176L188 12V34H210V100H0ZM0 34H188"/>
+      <text x="14" y="24" class="name">wait_estimates</text>
+      <text x="16" y="73">Calculate wait times</text>
+    </g>
+    <g id="db" transform="translate(40 422)">
+      <path class="package" d="M0 0H58L70 12V34H980V100H0ZM0 34H70"/>
+      <text x="14" y="24" class="name">db</text>
+      <text x="20" y="73" class="file">session.py</text>
+      <text x="145" y="73">SQLAlchemy sessions</text>
+      <path d="M463 49v36" stroke="#b2c6ce"/>
+      <text x="490" y="73" class="file">models.py</text>
+      <text x="605" y="73">PostgreSQL table mappings</text>
+    </g>
+    <g class="uses">
+      <path id="bookings-to-schedules" d="M339 212V266"/>
+      <path id="bookings-to-queues" d="M400 180H508"/>
+      <path id="queues-to-live_updates" d="M754 180H808"/>
+      <path id="queues-to-wait_estimates" d="M754 336H808"/>
+      <path id="accounts-to-db" d="M131 368V454"/>
+      <path id="bookings-to-db" d="M247 212V454"/>
+      <path id="schedules-to-db" d="M363 368V454"/>
+      <path id="queues-to-db" d="M632 368V454"/>
+      <path id="wait_estimates-to-db" d="M915 368V454"/>
+    </g>
+  </g>
+</svg>

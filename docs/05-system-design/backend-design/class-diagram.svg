@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="828" viewBox="0 0 1170 828" role="img" aria-labelledby="title desc">
+  <title id="title">Clinic Queue System — Model classes</title>
+  <desc id="desc">A ticket belongs to one patient and one current doctor. It can have an appointment with the original doctor. Each ticket has at least one event and may have many wait estimates. A patient can visit without a user account. Settings hold the clinic’s time limits.</desc>
+  <style>
+    text { font: 16px Consolas, monospace; fill: #163347 }
+    .title { font: 650 20px "Segoe UI", sans-serif; text-anchor: middle }
+    .header { fill: #eaf1f5 }
+    .feature .header { fill: #d9f3e9 }
+    .feature .title { fill: #006654 }
+    .outline { stroke: #668393; stroke-width: 1.5; fill: none }
+    .feature .outline { stroke: #218070 }
+    .operation { fill: #006654 }
+    .association path { stroke: #345667; stroke-width: 1.7; fill: none }
+    .association text { font: 600 16px "Segoe UI", sans-serif }
+    .association .role { font-weight: 400; fill: #365569 }
+  </style>
+  <rect width="1170" height="828" fill="white"/>
+  <g id="Schedule" transform="translate(16 22)">
+    <rect class="header" width="299" height="40"/>
+    <path class="outline" d="M0 0H299V156H0ZM0 40H299M0 120H299"/>
+    <text class="title" x="149.5" y="27">Schedule</text>
+    <text x="14" y="65">weekday: int</text>
+    <text x="14" y="87">start_time: time</text>
+    <text x="14" y="109">end_time: time</text>
+    <text class="operation" x="14" y="145">+ covers(start, end): bool</text>
+  </g>
+  <g id="Doctor" transform="translate(413 40)">
+    <rect class="header" width="320" height="40"/>
+    <path class="outline" d="M0 0H320V120H0ZM0 40H320"/>
+    <text class="title" x="160" y="27">Doctor</text>
+    <text x="14" y="65">doctor_id: int</text>
+    <text x="14" y="87">room: str</text>
+    <text x="14" y="109">slot_minutes: int</text>
+  </g>
+  <g id="User" transform="translate(840 18)">
+    <rect class="header" width="264" height="40"/>
+    <path class="outline" d="M0 0H264V164H0ZM0 40H264"/>
+    <text class="title" x="132" y="27">User</text>
+    <text x="14" y="65">user_id: int</text>
+    <text x="14" y="87">name: str</text>
+    <text x="14" y="109">email: str</text>
+    <text x="14" y="131">role: str</text>
+    <text x="14" y="153">active: bool</text>
+  </g>
+  <g id="Appointment" transform="translate(16 288)">
+    <rect class="header" width="299" height="40"/>
+    <path class="outline" d="M0 0H299V156H0ZM0 40H299M0 120H299"/>
+    <text class="title" x="149.5" y="27">Appointment</text>
+    <text x="14" y="65">ticket_id: int</text>
+    <text x="14" y="87">slot_time: datetime</text>
+    <text x="14" y="109">released_at: datetime [0..1]</text>
+    <text class="operation" x="14" y="145">+ is_released(): bool</text>
+  </g>
+  <g id="Ticket" class="feature" transform="translate(413 252)">
+    <rect class="header" width="320" height="40"/>
+    <path class="outline" d="M0 0H320V354H0ZM0 40H320M0 296H320"/>
+    <text class="title" x="160" y="27">Ticket</text>
+    <text x="14" y="65">ticket_id: int</text>
+    <text x="14" y="87">number: int</text>
+    <text x="14" y="109">visit_date: date</text>
+    <text x="14" y="131">state: str</text>
+    <text x="14" y="153">urgent: bool</text>
+    <text x="14" y="175">missed_calls: int</text>
+    <text x="14" y="197">priority_time: datetime [0..1]</text>
+    <text x="14" y="219">checked_in_at: datetime [0..1]</text>
+    <text x="14" y="241">called_at: datetime [0..1]</text>
+    <text x="14" y="263">started_at: datetime [0..1]</text>
+    <text x="14" y="285">finished_at: datetime [0..1]</text>
+    <text class="operation" x="14" y="321">+ wait_minutes(): float [0..1]</text>
+    <text class="operation" x="14" y="343">+ duration_minutes(): float [0..1]</text>
+  </g>
+  <g id="Patient" transform="translate(840 310)">
+    <rect class="header" width="264" height="40"/>
+    <path class="outline" d="M0 0H264V120H0ZM0 40H264"/>
+    <text class="title" x="132" y="27">Patient</text>
+    <text x="14" y="65">patient_id: int</text>
+    <text x="14" y="87">name: str</text>
+    <text x="14" y="109">phone: str [0..1]</text>
+  </g>
+  <g id="Setting" transform="translate(16 680)">
+    <rect class="header" width="299" height="40"/>
+    <path class="outline" d="M0 0H299V98H0ZM0 40H299"/>
+    <text class="title" x="149.5" y="27">Setting</text>
+    <text x="14" y="65">name: str</text>
+    <text x="14" y="87">value_minutes: int</text>
+  </g>
+  <g id="WaitEstimate" transform="translate(413 670)">
+    <rect class="header" width="320" height="40"/>
+    <path class="outline" d="M0 0H320V120H0ZM0 40H320"/>
+    <text class="title" x="160" y="27">WaitEstimate</text>
+    <text x="14" y="65">estimate_id: int</text>
+    <text x="14" y="87">minutes: int</text>
+    <text x="14" y="109">calculated_at: datetime</text>
+  </g>
+  <g id="QueueEvent" transform="translate(840 649)">
+    <rect class="header" width="264" height="40"/>
+    <path class="outline" d="M0 0H264V164H0ZM0 40H264"/>
+    <text class="title" x="132" y="27">QueueEvent</text>
+    <text x="14" y="65">event_id: int</text>
+    <text x="14" y="87">action: str</text>
+    <text x="14" y="109">reason: str [0..1]</text>
+    <text x="14" y="131">occurred_at: datetime</text>
+    <text x="14" y="153">system_process: str [0..1]</text>
+  </g>
+  <g class="association" id="Doctor-Schedule">
+    <path d="M413 105H315"/>
+    <text x="396" y="95">1</text>
+    <text x="323" y="95">0..*</text>
+  </g>
+  <g class="association" id="User-Doctor">
+    <path d="M840 105H733"/>
+    <text x="821" y="95">1</text>
+    <text x="741" y="95">0..1</text>
+  </g>
+  <g class="association" id="Doctor-Appointment">
+    <path d="M465 160V221H165V288"/>
+    <text x="474" y="182">1</text>
+    <text x="175" y="279">0..*</text>
+    <text class="role" x="236" y="211">Originally booked</text>
+  </g>
+  <g class="association" id="Doctor-Ticket">
+    <path d="M610 160V252"/>
+    <text x="593" y="181">1</text>
+    <text x="572" y="244">0..*</text>
+    <text class="role" x="622" y="211">Current doctor</text>
+  </g>
+  <g class="association" id="User-Patient">
+    <path d="M972 182V310"/>
+    <text x="981" y="204">0..1</text>
+    <text x="981" y="301">0..1</text>
+    <text class="role" x="981" y="252">Account</text>
+  </g>
+  <g class="association" id="Ticket-Appointment">
+    <path d="M413 380H315"/>
+    <text x="395" y="370">1</text>
+    <text x="323" y="370">0..1</text>
+  </g>
+  <g class="association" id="Patient-Ticket">
+    <path d="M840 380H733"/>
+    <text x="822" y="370">1</text>
+    <text x="741" y="370">0..*</text>
+  </g>
+  <g class="association" id="Ticket-WaitEstimate">
+    <path d="M522 606V670"/>
+    <text x="531" y="627">1</text>
+    <text x="531" y="663">0..*</text>
+  </g>
+  <g class="association" id="Ticket-QueueEvent">
+    <path d="M671 606V627H929V649"/>
+    <text x="681" y="622">1</text>
+    <text x="937" y="643">1..*</text>
+    <text class="role" x="768" y="617">Records</text>
+  </g>
+  <g class="association" id="User-QueueEvent">
+    <path d="M1104 105H1155V732H1104"/>
+    <text x="1110" y="95">0..1</text>
+    <text x="1110" y="722">0..*</text>
+    <text class="role" x="1109" y="255">Actor</text>
+  </g>
+</svg>

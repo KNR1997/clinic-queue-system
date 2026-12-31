@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 488" width="1120" height="488" role="img" aria-labelledby="title desc">
+  <title id="title">How Start visit changes the state of three live views</title>
+  <desc id="desc">React disables Start visit while FastAPI checks the ticket. A conflict causes the doctor’s screen to reload its queue. On success the server saves ticket 42 as With doctor and publishes separate updates for staff, the patient and the public display.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#496979"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 18px "Segoe UI", sans-serif; fill: #163347; text-anchor: middle }
+    .heading { font-weight: 600; font-size: 21px }
+    .step { fill: #eaf1f5; stroke: #668393; stroke-width: 1.5 }
+    .links { stroke: #496979; stroke-width: 2; stroke-linejoin: round; fill: none }
+    .links path { marker-end: url(#arrow) }
+    .label { fill: #365569; font-size: 17px; font-weight: 600 }
+    .event { font: 600 19px Consolas, monospace; fill: #155c50 }
+    .view { fill: #f4f7f9; stroke: #9db0ba; stroke-width: 1.5 }
+    .view-title { fill: white; font-size: 20px; font-weight: 600 }
+  </style>
+  <rect width="1120" height="488" fill="white"/>
+  <g class="links">
+    <path d="M314 71H410"/>
+    <path d="M708 71H804"/>
+    <path d="M560 122V174"/>
+    <polyline points="189,306 931,306"/>
+    <path d="M560 264V336"/>
+    <path d="M189 306V336"/>
+    <path d="M931 306V336"/>
+  </g>
+  <g id="action">
+    <rect x="18" y="20" width="296" height="102" rx="9" class="step"/>
+    <text class="heading" x="166" y="51">Doctor selects Start visit</text>
+    <text x="166" y="81">React disables the button</text>
+    <text x="166" y="105">while the request is pending.</text>
+    <text class="label" x="362" y="58">POST</text>
+  </g>
+  <g id="validation">
+    <rect x="412" y="20" width="296" height="102" rx="9" class="step"/>
+    <text class="heading" x="560" y="51">FastAPI</text>
+    <text x="560" y="81">Check the doctor’s access</text>
+    <text x="560" y="105">and the current ticket state.</text>
+    <text class="label" x="756" y="58">409</text>
+  </g>
+  <g id="conflict">
+    <rect x="806" y="20" width="296" height="102" rx="9" fill="white" stroke="#668393" stroke-width="1.5"/>
+    <text class="heading" x="954" y="51">Ticket already changed</text>
+    <text x="954" y="81">Show the conflict and reload</text>
+    <text x="954" y="105">the doctor’s queue.</text>
+  </g>
+  <g id="commit">
+    <text class="label" x="602" y="154">Valid</text>
+    <rect x="217" y="176" width="686" height="88" rx="9" fill="#def5ee" stroke="#218070" stroke-width="1.5"/>
+    <text class="heading" x="560" y="210">Ticket 42 moves from Called to With doctor</text>
+    <text x="560" y="240">FastAPI saves the ticket and its event, then sends each screen its own view.</text>
+    <text class="label" x="664" y="292">Server-Sent Events</text>
+  </g>
+  <g id="queue">
+    <rect class="view" x="18" y="338" width="342" height="132" rx="9"/>
+    <path fill="#173c51" d="M18 347Q18 338 27 338H351Q360 338 360 347V381H18Z"/>
+    <text class="view-title" x="189" y="366">Receptionist and doctor</text>
+    <text class="event" x="189" y="405">queue</text>
+    <text x="189" y="432">Both see the updated queue.</text>
+    <text x="189" y="455">The doctor can now finish the visit.</text>
+  </g>
+  <g id="tickets">
+    <rect class="view" x="389" y="338" width="342" height="132" rx="9"/>
+    <path fill="#173c51" d="M389 347Q389 338 398 338H722Q731 338 731 347V381H389Z"/>
+    <text class="view-title" x="560" y="366">Patient</text>
+    <text class="event" x="560" y="405">tickets</text>
+    <text x="560" y="432">The patient’s own ticket card</text>
+    <text x="560" y="455">now shows “With doctor”.</text>
+  </g>
+  <g id="calls">
+    <rect class="view" x="760" y="338" width="342" height="132" rx="9"/>
+    <path fill="#173c51" d="M760 347Q760 338 769 338H1093Q1102 338 1102 347V381H760Z"/>
+    <text class="view-title" x="931" y="366">Waiting room</text>
+    <text class="event" x="931" y="405">calls</text>
+    <text x="931" y="432">The updated list of called tickets</text>
+    <text x="931" y="455">no longer includes number 42.</text>
+  </g>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="766" viewBox="0 0 1100 766" role="img" aria-labelledby="title desc">
+  <title id="title">Clinic Queue System — Proposed demo deployment</title>
+  <desc id="desc">The patient phone, staff computer or tablet and waiting room screen run React in a browser. All use HTTPS for requests and Server-Sent Events. A single demo computer serves the React build and runs FastAPI in a Python ASGI server. The backend accesses a separate local PostgreSQL process through SQLAlchemy.</desc>
+  <style>
+    text { font: 17px "Segoe UI", sans-serif; fill: #365569; text-anchor: middle }
+    .title { font-size: 21px; font-weight: 650; fill: #13354a }
+    .label { font-size: 16px; fill: #365569 }
+    .name { font-size: 19px; font-weight: 650; fill: #006654 }
+    .device { fill: #eff5f7; stroke: #6b8999; stroke-width: 1.5; stroke-linejoin: round }
+    .side { fill: #c8dbe2 }
+    .top { fill: #e1ebf0 }
+    .runtime { fill: #e1f5ef; stroke: #218070; stroke-width: 1.5 }
+    .box { fill: white; stroke: #79939f; stroke-width: 1.4 }
+    .link { stroke: #345667; stroke-width: 2; fill: none }
+  </style>
+  <defs>
+    <g id="client">
+      <path class="device top" d="M0 14L16 0H342L326 14Z"/>
+      <path class="device side" d="M326 14L342 0V180L326 194Z"/>
+      <rect class="device" y="14" width="326" height="180"/>
+      <text x="163" y="40" class="label">«device»</text>
+      <rect class="box" x="16" y="83" width="294" height="95"/>
+      <text x="163" y="106" class="label">«executionEnvironment»</text>
+      <text x="163" y="134" class="name">Web browser · React</text>
+    </g>
+    <g id="https">
+      <path class="link" d="M0 0V91"/>
+      <text x="47" y="39" class="name">HTTPS</text>
+      <text x="63" y="64" class="label">JSON and SSE</text>
+    </g>
+    <path id="file" d="M0 0H13L21 8V26H0ZM13 0V8H21" fill="white" stroke="#336777" stroke-width="1.5" stroke-linejoin="round"/>
+  </defs>
+  <rect width="1100" height="766" fill="white"/>
+  <g id="patient" transform="translate(18 14)">
+    <use href="#client"/>
+    <text x="163" y="68" class="title">Patient phone</text>
+    <text x="163" y="162">Bookings and own ticket</text>
+  </g>
+  <g id="staff" transform="translate(379 14)">
+    <use href="#client"/>
+    <text x="163" y="68" class="title">Staff desktop or tablet</text>
+    <text x="163" y="162">Receptionist · Doctor · Admin</text>
+  </g>
+  <g id="display" transform="translate(740 14)">
+    <use href="#client"/>
+    <text x="163" y="68" class="title">Waiting room screen</text>
+    <text x="163" y="162">Called number and room only</text>
+  </g>
+  <use href="#https" x="181" y="208"/>
+  <use href="#https" x="542" y="208"/>
+  <use href="#https" x="903" y="208"/>
+
+  <g id="host">
+    <path class="device top" d="M18 313L34 299H1082L1066 313Z"/>
+    <path class="device side" d="M1066 313L1082 299V734L1066 748Z"/>
+    <rect class="device" x="18" y="313" width="1048" height="435"/>
+    <text x="542" y="338" class="label">«device»</text>
+    <text x="542" y="366" class="title">Demo computer</text>
+
+    <g id="server">
+      <rect class="runtime" x="44" y="384" width="996" height="179"/>
+      <text x="542" y="408" class="label">«executionEnvironment»</text>
+      <text x="542" y="436" class="name">Python · ASGI server</text>
+      <g id="frontend">
+        <rect class="box" x="64" y="451" width="468" height="94"/>
+        <use href="#file" x="493" y="464"/>
+        <text x="298" y="474" class="label">«artifact»</text>
+        <text x="298" y="501" class="title">React build</text>
+        <text x="298" y="527">HTML, CSS and JavaScript built by Vite</text>
+      </g>
+      <g id="backend">
+        <rect class="box" x="552" y="451" width="468" height="94"/>
+        <use href="#file" x="981" y="464"/>
+        <text x="786" y="474" class="label">«artifact»</text>
+        <text x="786" y="501" class="title">FastAPI application</text>
+        <text x="786" y="527">backend/app/ · API routes and live updates</text>
+      </g>
+    </g>
+
+    <path class="link" d="M786 563V635"/>
+    <text x="629" y="605">Local PostgreSQL connection</text>
+    <g id="database">
+      <rect class="runtime" x="44" y="635" width="996" height="89"/>
+      <text x="298" y="671" class="label">«executionEnvironment»</text>
+      <text x="298" y="699" class="name">PostgreSQL</text>
+      <rect class="box" x="552" y="647" width="468" height="65"/>
+      <use href="#file" x="981" y="660"/>
+      <text x="786" y="671" class="label">«artifact»</text>
+      <text x="786" y="698" class="title">Clinic queue database</text>
+    </g>
+  </g>
+</svg>

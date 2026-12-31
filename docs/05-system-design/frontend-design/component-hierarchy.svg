@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="796" viewBox="0 0 1120 796" role="img" aria-labelledby="title desc">
+  <title id="title">Clinic Queue System — React component hierarchy</title>
+  <desc id="desc">App wraps AppRoutes in SessionProvider. Routes can render AuthPage, WaitingRoomPage or a dashboard selected by RoleGate. Receptionists and doctors share QueueTable but have separate controls. Patients see their own tickets. The public screen uses CalledTicketBoard.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#496979"/>
+    </marker>
+    <g id="DoctorSelector">
+      <rect class="shared" width="200" height="40" rx="6"/>
+      <text x="100" y="26">DoctorSelector</text>
+    </g>
+    <g id="QueueTable">
+      <rect class="shared" width="224" height="40" rx="6"/>
+      <text x="112" y="26">QueueTable</text>
+    </g>
+    <g id="ConnectionStatus">
+      <rect class="shared" width="224" height="40" rx="6"/>
+      <text x="112" y="26">ConnectionStatus</text>
+    </g>
+  </defs>
+  <style>
+    text { font: 600 17px "Segoe UI", sans-serif; text-anchor: middle; fill: #163347 }
+    .page rect { fill: #173c51 }
+    .page text { fill: white; font-size: 19px }
+    .root rect { fill: #eaf1f5; stroke: #668393; stroke-width: 1.5 }
+    .root text { font-size: 19px }
+    .root .hint { font-size: 15px; font-weight: 400; fill: #365569 }
+    .leaf rect { fill: white; stroke: #89a1ae; stroke-width: 1.5 }
+    .shared { fill: #def5ee; stroke: #218070; stroke-width: 1.5 }
+    .links { fill: none; stroke: #496979; stroke-width: 1.8; stroke-linejoin: round }
+    .links path { marker-end: url(#arrow) }
+    .legend { text-anchor: start; font-size: 16px; font-weight: 400 }
+  </style>
+  <rect width="1120" height="796" fill="white"/>
+
+  <g class="links">
+    <path d="M560 57V83"/>
+    <path d="M560 129V155"/>
+    <path d="M432 186H276"/>
+    <path d="M688 186H844"/>
+    <path d="M560 215V263"/>
+    <polyline points="560,323 560,391 146,391"/>
+    <polyline points="560,391 974,391"/>
+    <path d="M146 391V408"/>
+    <path d="M422 391V408"/>
+    <path d="M698 391V408"/>
+    <path d="M974 391V408"/>
+  </g>
+
+  <g class="root">
+    <rect x="475" y="13" width="170" height="44" rx="7"/>
+    <text x="560" y="42">App</text>
+    <rect x="447" y="85" width="226" height="44" rx="7"/>
+    <text x="560" y="114">SessionProvider</text>
+    <rect x="432" y="157" width="256" height="58" rx="7"/>
+    <text x="560" y="181">AppRoutes</text>
+    <text x="560" y="202" class="hint">React Router</text>
+    <rect x="432" y="265" width="256" height="58" rx="7"/>
+    <text x="560" y="289">RoleGate</text>
+    <text x="560" y="310" class="hint">Signed-in roles</text>
+  </g>
+
+  <g id="auth">
+    <g class="page">
+      <rect x="18" y="161" width="256" height="50" rx="7"/>
+      <text x="146" y="193">AuthPage</text>
+    </g>
+    <g class="links">
+      <polyline points="32,211 32,353"/>
+      <path d="M32 249H48"/>
+      <path d="M32 301H48"/>
+      <path d="M32 353H48"/>
+    </g>
+    <g class="leaf">
+      <rect x="50" y="229" width="224" height="40" rx="6"/>
+      <text x="162" y="255">SignInForm</text>
+      <rect x="50" y="281" width="224" height="40" rx="6"/>
+      <text x="162" y="307">RegisterForm</text>
+      <rect x="50" y="333" width="224" height="40" rx="6"/>
+      <text x="162" y="359">PasswordResetForm</text>
+    </g>
+  </g>
+
+  <g id="display">
+    <g class="page">
+      <rect x="846" y="161" width="256" height="50" rx="7"/>
+      <text x="974" y="193">WaitingRoomPage</text>
+    </g>
+    <g class="links">
+      <polyline points="860,211 860,301"/>
+      <path d="M860 249H876"/>
+      <path d="M860 301H876"/>
+    </g>
+    <g class="leaf">
+      <rect x="878" y="229" width="224" height="40" rx="6"/>
+      <text x="990" y="255">CalledTicketBoard</text>
+    </g>
+    <use href="#ConnectionStatus" x="878" y="281"/>
+  </g>
+
+  <g id="patient">
+    <g class="page">
+      <rect x="18" y="410" width="256" height="50" rx="7"/>
+      <text x="146" y="442">PatientDashboard</text>
+    </g>
+    <g class="links">
+      <polyline points="32,460 32,755"/>
+      <path d="M32 500H48"/>
+      <path d="M62 520V551H72"/>
+      <path d="M32 602H48"/>
+      <polyline points="62,622 62,704"/>
+      <path d="M62 653H72"/>
+      <path d="M62 704H72"/>
+      <path d="M32 755H48"/>
+    </g>
+    <g class="leaf">
+      <rect x="50" y="480" width="224" height="40" rx="6"/>
+      <text x="162" y="506">BookingForm</text>
+      <rect x="50" y="582" width="224" height="40" rx="6"/>
+      <text x="162" y="608">TicketCard</text>
+      <rect x="74" y="633" width="200" height="40" rx="6"/>
+      <text x="174" y="659">CancelBookingButton</text>
+      <rect x="74" y="684" width="200" height="40" rx="6"/>
+      <text x="174" y="710">WaitEstimate</text>
+    </g>
+    <use href="#DoctorSelector" x="74" y="531"/>
+    <use href="#ConnectionStatus" x="50" y="735"/>
+  </g>
+
+  <g id="reception">
+    <g class="page">
+      <rect x="294" y="410" width="256" height="50" rx="7"/>
+      <text x="422" y="442">ReceptionistDashboard</text>
+    </g>
+    <g class="links">
+      <polyline points="308,460 308,755"/>
+      <path d="M308 500H336"/>
+      <path d="M308 551H324"/>
+      <path d="M308 602H324"/>
+      <path d="M308 653H324"/>
+      <path d="M338 673V704H348"/>
+      <path d="M308 755H324"/>
+    </g>
+    <use href="#DoctorSelector" x="338" y="480"/>
+    <g class="leaf">
+      <rect x="326" y="531" width="224" height="40" rx="6"/>
+      <text x="438" y="557">WalkInForm</text>
+      <rect x="326" y="633" width="224" height="40" rx="6"/>
+      <text x="438" y="659">ReceptionActions</text>
+      <rect x="350" y="684" width="200" height="40" rx="6"/>
+      <text x="450" y="710">UrgencyDialog</text>
+    </g>
+    <use href="#QueueTable" x="326" y="582"/>
+    <use href="#ConnectionStatus" x="326" y="735"/>
+  </g>
+
+  <g id="doctor">
+    <g class="page">
+      <rect x="570" y="410" width="256" height="50" rx="7"/>
+      <text x="698" y="442">DoctorDashboard</text>
+    </g>
+    <g class="links">
+      <polyline points="584,460 584,602"/>
+      <path d="M584 500H600"/>
+      <path d="M584 551H600"/>
+      <path d="M584 602H600"/>
+    </g>
+    <use href="#QueueTable" x="602" y="480"/>
+    <g class="leaf">
+      <rect x="602" y="531" width="224" height="40" rx="6"/>
+      <text x="714" y="557">ConsultationControls</text>
+    </g>
+    <use href="#ConnectionStatus" x="602" y="582"/>
+  </g>
+
+  <g id="admin">
+    <g class="page">
+      <rect x="846" y="410" width="256" height="50" rx="7"/>
+      <text x="974" y="442">AdminDashboard</text>
+    </g>
+    <g class="links">
+      <polyline points="860,460 860,551"/>
+      <path d="M860 500H876"/>
+      <path d="M860 551H876"/>
+      <path d="M890 571V602H900"/>
+    </g>
+    <g class="leaf">
+      <rect x="878" y="480" width="224" height="40" rx="6"/>
+      <text x="990" y="506">StaffManager</text>
+      <rect x="878" y="531" width="224" height="40" rx="6"/>
+      <text x="990" y="557">ScheduleEditor</text>
+    </g>
+    <use href="#DoctorSelector" x="902" y="582"/>
+  </g>
+
+  <g id="legend">
+    <rect x="602" y="667" width="500" height="108" rx="8" fill="#f4f7f9"/>
+    <rect x="627" y="688" width="22" height="18" rx="4" fill="#eaf1f5" stroke="#668393"/>
+    <text class="legend" x="661" y="703">App and routing</text>
+    <rect x="848" y="688" width="22" height="18" rx="4" fill="#173c51"/>
+    <text class="legend" x="882" y="703">Page</text>
+    <rect x="627" y="734" width="22" height="18" rx="4" fill="white" stroke="#89a1ae"/>
+    <text class="legend" x="661" y="749">Feature component</text>
+    <rect x="848" y="734" width="22" height="18" rx="4" class="shared"/>
+    <text class="legend" x="882" y="749">Shared component</text>
+  </g>
+</svg>

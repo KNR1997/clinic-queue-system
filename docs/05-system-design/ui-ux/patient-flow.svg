@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" role="img" aria-labelledby="title desc">
+  <title id="title">Booking, check-in and the waiting room display</title>
+  <desc id="desc">A patient selects a 10:00 appointment. After check-in, ticket 42 is third in the queue with an estimated wait of 31 minutes. Later the display calls 42 to room 3.</desc>
+  <style>
+    text { font: 16px "Segoe UI", sans-serif; fill: #163347 }
+    .step { font-weight: 650 }
+    .title { font-size: 23px; font-weight: 700 }
+    .label { font-size: 14px; fill: #425c6d; font-weight: 600 }
+    .center { text-anchor: middle }
+    .white { fill: white; font-weight: 600 }
+    .teal { fill: #006654; font-weight: 700 }
+    .field { fill: white; stroke: #8198a4 }
+    .line { fill: none; stroke: #486674; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+  </style>
+  <rect width="960" height="400" fill="#eff4f6" rx="14"/>
+  <g transform="translate(24 0)">
+    <circle cx="14" cy="32" r="13" fill="#006654"/>
+    <text x="14" y="38" class="center white">1</text>
+    <text x="37" y="38" class="step">Book on a phone</text>
+    <path class="line" d="M242 32h42m-6-6 6 6-6 6"/>
+    <rect y="61" width="270" height="315" rx="16" fill="white" stroke="#9eb3bd"/>
+    <text x="18" y="96" class="title">Book a visit</text>
+    <text x="18" y="124" class="label">Doctor</text>
+    <rect x="18" y="132" width="234" height="37" rx="6" class="field"/>
+    <text x="30" y="156">Dr Silva</text>
+    <path class="line" d="M226 148l5 5 5-5"/>
+    <text x="18" y="193" class="label">Date</text>
+    <rect x="18" y="201" width="234" height="37" rx="6" class="field"/>
+    <text x="30" y="225">Monday, 11 January</text>
+    <path class="line" d="M226 217l5 5 5-5"/>
+    <text x="18" y="262" class="label">Available times</text>
+    <rect x="18" y="270" width="72" height="36" rx="6" class="field"/>
+    <rect x="99" y="270" width="72" height="36" rx="6" fill="#def5ee" stroke="#006654" stroke-width="2"/>
+    <rect x="180" y="270" width="72" height="36" rx="6" class="field"/>
+    <text x="54" y="294" class="center">09:30</text>
+    <text x="135" y="294" class="center teal">10:00</text>
+    <text x="216" y="294" class="center">10:30</text>
+    <rect x="18" y="320" width="234" height="40" rx="7" fill="#006654"/>
+    <text x="135" y="346" class="center white">Book 10:00</text>
+  </g>
+  <g transform="translate(330 0)">
+    <circle cx="14" cy="32" r="13" fill="#006654"/>
+    <text x="14" y="38" class="center white">2</text>
+    <text x="37" y="38" class="step">After check-in</text>
+    <path class="line" d="M242 32h42m-6-6 6 6-6 6"/>
+    <rect y="61" width="270" height="315" rx="16" fill="white" stroke="#9eb3bd"/>
+    <text x="18" y="96" class="title">My ticket</text>
+    <text x="135" y="174" class="center" style="font-size:68px;font-weight:700">42</text>
+    <rect x="89" y="187" width="92" height="30" rx="15" fill="#def5ee"/>
+    <text x="135" y="207" class="center teal">Waiting</text>
+    <path d="M18 235h234M18 279h234M18 323h234" stroke="#cad8df"/>
+    <text x="18" y="263">Position</text>
+    <text x="252" y="263" text-anchor="end" class="step">3rd</text>
+    <text x="18" y="307">Estimated wait</text>
+    <text x="252" y="307" text-anchor="end" class="step">31 min</text>
+    <text x="135" y="353" class="label center">Your wait may change.</text>
+  </g>
+  <g transform="translate(636 0)">
+    <circle cx="14" cy="32" r="13" fill="#006654"/>
+    <text x="14" y="38" class="center white">3</text>
+    <text x="37" y="38" class="step">When called</text>
+    <path d="M133 295h34v28h32v6H101v-6h32z" fill="#637e8c"/>
+    <rect y="99" width="300" height="205" rx="12" fill="#102d3f"/>
+    <text x="150" y="143" class="center white" style="font-size:24px">Now calling</text>
+    <path d="M22 161h256" stroke="#507181"/>
+    <g class="center">
+      <text x="72" y="194" class="white">Ticket</text>
+      <text x="228" y="194" class="white">Room</text>
+      <text x="72" y="270" class="white" style="font-size:72px">42</text>
+      <path d="M132 245h36l-11-11m11 11-11 11" fill="none" stroke="#89e4ca" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="228" y="270" class="white" style="font-size:72px">3</text>
+    </g>
+  </g>
+</svg>
