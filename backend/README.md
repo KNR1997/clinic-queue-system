@@ -1,0 +1,42 @@
+# Clinic queue backend
+
+FastAPI and PostgreSQL. The layout follows the [backend folder structure](../docs/05-system-design/backend-design/folder-structure.md). Add each feature folder when work on that feature starts.
+
+## Set up
+
+You need [uv](https://docs.astral.sh/uv/) and Docker. Run these from `backend/`.
+
+```powershell
+Copy-Item .env.example .env
+docker compose up -d --wait
+uv sync
+uv run alembic upgrade head
+```
+
+## Run
+
+```powershell
+uv run uvicorn app.main:app --reload
+```
+
+- Health check: http://127.0.0.1:8000/api/health
+- API docs: http://127.0.0.1:8000/api/docs
+
+## Test
+
+The tests need the database running.
+
+```powershell
+uv run pytest
+```
+
+## Change the database
+
+Edit `app/db/models.py`, then create a migration, read it and apply it.
+
+```powershell
+uv run alembic revision --autogenerate -m "add tickets"
+uv run alembic upgrade head
+```
+
+`docker compose down` stops the database and keeps its data. Adding `-v` deletes the data.
