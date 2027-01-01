@@ -7,8 +7,16 @@ class ConflictError(Exception):
     """The request clashes with data that already exists."""
 
 
+class NotSignedInError(Exception):
+    """The request needs a valid sign-in."""
+
+
 def conflict(request: Request, error: ConflictError) -> JSONResponse:
     return JSONResponse({"detail": str(error)}, status_code=409)
+
+
+def not_signed_in(request: Request, error: NotSignedInError) -> JSONResponse:
+    return JSONResponse({"detail": str(error)}, status_code=401)
 
 
 def invalid_input(request: Request, error: RequestValidationError) -> JSONResponse:
@@ -26,4 +34,5 @@ def invalid_input(request: Request, error: RequestValidationError) -> JSONRespon
 
 def add_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(ConflictError, conflict)
+    app.add_exception_handler(NotSignedInError, not_signed_in)
     app.add_exception_handler(RequestValidationError, invalid_input)

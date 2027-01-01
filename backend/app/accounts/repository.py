@@ -1,7 +1,10 @@
+from datetime import datetime
+
+from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.db.models import Patient
+from app.db.models import Patient, User, UserSession
 from app.errors import ConflictError
 
 
@@ -20,3 +23,33 @@ class AccountRepository:
             if error.orig.diag.constraint_name == "uq_users_email":
                 raise ConflictError("This email is already registered") from error
             raise
+
+    def user_by_email(self, email: str) -> User | None:
+        return self.session.scalar(select(User).where(User.email == email))
+
+    def user_by_session(self, token_hash: str, now: datetime) -> User | None:
+        """Find an active user from a session that has not expired."""
+        return self.session.scalar(
+            select(User)
+            .join(UserSession)
+            .where(
+                UserSession.token_hash == token_hash,
+                UserSession.expires_at > now,
+                User.active,
+            )
+        )
+
+    def add_session(self, user_session: UserSession) -> None:
+        self.session.add(user_session)
+
+    def delete_session(self, token_hash: str) -> None:
+        self.session.execute(
+            delete(UserSession).where(UserSession.token_hash == token_hash)
+        )
+
+    def delete_expired_sessions(self, user_id: int, now: datetime) -> None:
+        self.session.execute(
+            delete(UserSession).where(
+                UserSession.user_id == user_id, UserSession.expires_at <= now
+            )
+        )

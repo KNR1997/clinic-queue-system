@@ -12,6 +12,9 @@ This draft follows the [database design](database-design.md) and [SRS section 6]
 | USER | `password_hash` | Salted password hash | string | Yes | — | Never store the plain password, which must be 8 to 128 characters |
 | USER | `role` | Access level | string | Yes | — | Patient, Receptionist, Doctor or Admin |
 | USER | `active` | Sign-in allowed | boolean | Yes | true | Deactivate to block access |
+| USER_SESSION | `token_hash` | Hash of the session cookie | string | Yes | — | PK. Never store the cookie value itself |
+| USER_SESSION | `user_id` | Signed-in account | int | Yes | — | FK to USER |
+| USER_SESSION | `expires_at` | When the session ends | datetime | Yes | 12 hours after sign-in | Row deleted on sign-out |
 | PATIENT | `patient_id` | Patient ID | int | Yes | Generated | PK |
 | PATIENT | `user_id` | Linked account | int | No | null | FK to USER, unique when present |
 | PATIENT | `name` | Patient’s name | string | Yes | — | Nonblank |

@@ -9,6 +9,8 @@ from pydantic import (
     StringConstraints,
 )
 
+from app.db.models import Role
+
 Name = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
 ]
@@ -32,3 +34,17 @@ class PatientRegistration(BaseModel):
 
 class RegisteredPatient(BaseModel):
     patient_id: int
+
+
+class SignIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: Email
+    # No minimum length here. A wrong password is a failed sign-in, not bad input.
+    password: Annotated[str, Field(max_length=128)]
+
+
+class SignedInUser(BaseModel):
+    """What the React app needs to choose a dashboard."""
+
+    role: Role

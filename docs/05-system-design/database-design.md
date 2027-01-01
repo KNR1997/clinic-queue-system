@@ -9,6 +9,7 @@ The diagram shows selected fields from [SRS section 6](../03-requirements/srs.md
 ```mermaid
 erDiagram
     USER o|--o| PATIENT : "has profile"
+    USER ||--o{ USER_SESSION : "signed in with"
     USER ||--o| DOCTOR : "has profile"
     DOCTOR ||--o{ SCHEDULE : works
     DOCTOR ||--o{ APPOINTMENT : "booked for"
@@ -26,6 +27,11 @@ erDiagram
         string password_hash
         string role
         boolean active
+    }
+    USER_SESSION {
+        string token_hash PK
+        int user_id FK
+        datetime expires_at
     }
     PATIENT {
         int patient_id PK

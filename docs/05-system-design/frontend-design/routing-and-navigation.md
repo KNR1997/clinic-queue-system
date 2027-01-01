@@ -29,4 +29,4 @@ These proposed [React Router](architecture.md) paths cover [demo stories US-01 t
 
 The [demo server](../backend-design/deployment-diagram.md) should serve the React application for browser routes and send `/api` requests to FastAPI. On a fresh load of `/` or a dashboard, wait for the session check before showing private content.
 
-**Proposed API addition.** The [account endpoints](../api-specification.md#accounts-and-schedules) cover sign-in and sign-out. To restore a session after a refresh, `SessionProvider` could call `GET /api/sessions/current`. FastAPI would check the session cookie and return the role and, for doctors, `doctor_id`. A missing or expired session would return `401`.
+To restore a session after a refresh, `SessionProvider` calls [`GET /api/sessions/current`](../api-specification.md#accounts-and-schedules). FastAPI checks the session cookie and returns the role and, for doctors, `doctor_id`. A missing or expired session returns `401`.

@@ -10,6 +10,7 @@ Successful requests return `200` unless stated otherwise. Common errors are `400
 | --- | --- | --- | --- | --- | --- | --- |
 | Register patient | `POST /patients` | Public | name, email, password, optional phone | 201, patient_id | 409 email taken | FR-1 |
 | Sign in | `POST /sessions` | Public | email, password | Session cookie, role and doctor_id for doctors | 401 invalid or inactive account | FR-1, FR-2 |
+| Check session | `GET /sessions/current` | Signed-in users | — | Role and doctor_id for doctors | 401 missing or expired session | FR-1, FR-2 |
 | Sign out | `DELETE /sessions/current` | Signed-in users | — | 204, session ended | 401 | FR-1 |
 | Request reset | `POST /password-resets` | Public | email | Generic confirmation. Registered users receive a one-time token by email. | 400 | FR-1 |
 | Reset password | `POST /password-resets/confirm` | Public | reset_token, new_password | Confirmation | 400 invalid or expired token | FR-1 |

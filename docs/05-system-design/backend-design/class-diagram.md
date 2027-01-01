@@ -4,7 +4,7 @@ These two UML views show proposed Python classes for the [FastAPI backend](../te
 
 ## 1. Data models
 
-The SQLAlchemy models in `app/db/models.py` represent the nine entities in the [database design](../database-design.md). The diagram shows selected [fields](../data-dictionary.md) and methods. Read `0..1` as optional, `0..*` as zero or more and `1..*` as one or more.
+The SQLAlchemy models in `app/db/models.py` represent the entities in the [database design](../database-design.md). The diagram leaves out `UserSession`, which records who is signed in. The diagram shows selected [fields](../data-dictionary.md) and methods. Read `0..1` as optional, `0..*` as zero or more and `1..*` as one or more.
 
 ![UML model classes showing Ticket, its patient and doctor, an optional appointment, queue events and wait estimates.](class-diagram.svg)
 

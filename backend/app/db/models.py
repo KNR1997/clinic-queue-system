@@ -1,6 +1,7 @@
+from datetime import datetime
 from enum import StrEnum
 
-from sqlalchemy import Enum, ForeignKey, MetaData
+from sqlalchemy import DateTime, Enum, ForeignKey, MetaData
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -47,6 +48,18 @@ class User(Base):
         )
     )
     active: Mapped[bool] = mapped_column(default=True)
+
+
+class UserSession(Base):
+    """One signed-in browser. Deleting the row signs that browser out."""
+
+    __tablename__ = "user_sessions"
+
+    # The browser holds the token. We keep only its hash, so a copy of this table
+    # cannot be used to sign in as someone else.
+    token_hash: Mapped[str] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.user_id"), index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 class Patient(Base):

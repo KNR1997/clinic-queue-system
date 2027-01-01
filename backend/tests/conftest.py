@@ -12,6 +12,7 @@ from app.config import settings
 dev_url = make_url(settings.database_url)
 test_url = dev_url.set(database=f"{dev_url.database}_test")
 settings.database_url = test_url.render_as_string(hide_password=False)
+settings.cookie_secure = True
 
 from app.db.session import engine, get_session  # noqa: E402
 from app.main import app  # noqa: E402
@@ -52,5 +53,6 @@ def client(session):
             session.rollback()
 
     app.dependency_overrides[get_session] = request_session
-    yield TestClient(app)
+    # HTTPS, because the session cookie is sent only over a secure connection.
+    yield TestClient(app, base_url="https://testserver")
     app.dependency_overrides.clear()
