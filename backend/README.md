@@ -24,7 +24,7 @@ uv run uvicorn app.main:app --reload
 
 ## Test
 
-The tests need the database running.
+The tests need the database running. They recreate a separate `clinic_test` database each time and leave your development data alone.
 
 ```powershell
 uv run pytest

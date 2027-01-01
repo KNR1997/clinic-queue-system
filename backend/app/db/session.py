@@ -10,6 +10,7 @@ from app.config import settings
 engine = create_engine(
     settings.database_url,
     pool_pre_ping=True,
+    hide_parameters=True,  # Keep patient details out of error logs.
     connect_args={"connect_timeout": 5},
 )
 SessionLocal = sessionmaker(engine)

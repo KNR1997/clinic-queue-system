@@ -1,6 +1,6 @@
 # Clinic Queue System — Data Dictionary
 
-This draft follows the [database design](database-design.md) and [SRS section 6](../03-requirements/srs.md). PK means primary key, FK means foreign key and — means no default. A conditional field becomes required when its rule applies.
+This draft follows the [database design](database-design.md) and [SRS section 6](../03-requirements/srs.md). PK means primary key, FK means foreign key and — means no default. A conditional field becomes required when its rule applies. PostgreSQL table names are the lower-case plurals of these entities, such as `users` and `patients`.
 
 ## Accounts and schedules
 
@@ -8,8 +8,8 @@ This draft follows the [database design](database-design.md) and [SRS section 6]
 | --- | --- | --- | --- | --- | --- | --- |
 | USER | `user_id` | Account ID | int | Yes | Generated | PK |
 | USER | `name` | Account holder’s name | string | Yes | — | Nonblank |
-| USER | `email` | Sign-in email | string | Yes | — | Unique |
-| USER | `password_hash` | Salted password hash | string | Yes | — | Never store the plain password |
+| USER | `email` | Sign-in email | string | Yes | — | Unique, stored in lower case |
+| USER | `password_hash` | Salted password hash | string | Yes | — | Never store the plain password, which must be 8 to 128 characters |
 | USER | `role` | Access level | string | Yes | — | Patient, Receptionist, Doctor or Admin |
 | USER | `active` | Sign-in allowed | boolean | Yes | true | Deactivate to block access |
 | PATIENT | `patient_id` | Patient ID | int | Yes | Generated | PK |

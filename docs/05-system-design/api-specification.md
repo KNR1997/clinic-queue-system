@@ -2,7 +2,7 @@
 
 **Draft.** All paths start with `/api`. Use HTTPS and JSON with the [data dictionary](data-dictionary.md) field names. The server checks [role permissions](../03-requirements/user-stories.md) on every request. Patients can access only their own tickets and doctors only their own queues.
 
-Successful requests return `200` unless stated otherwise. Common errors are `400` for invalid input, `401` for missing or invalid sign-in, `403` for denied access, `404` for missing records and `409` for conflicts.
+Successful requests return `200` unless stated otherwise. Common errors are `400` for invalid input, `401` for missing or invalid sign-in, `403` for denied access, `404` for missing records and `409` for conflicts. Every error has a `detail` message. A `400` for invalid fields also lists each `field` and `message` under `errors`, without repeating the submitted values.
 
 ## Accounts and schedules
 

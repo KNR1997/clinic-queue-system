@@ -1,4 +1,4 @@
-# Local development database. Use fictional patient data only.
+# Local development services. Use fictional patient data only.
 name: clinic-queue
 
 services:
@@ -18,6 +18,13 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+
+  # Catches outgoing email. Read it at http://127.0.0.1:8026
+  mail:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:1026:1025"
+      - "127.0.0.1:8026:8025"
 
 volumes:
   db-data:
