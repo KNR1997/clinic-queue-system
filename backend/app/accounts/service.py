@@ -6,9 +6,14 @@ from sqlalchemy.orm import Session
 
 from app.accounts.passwords import hash_password, password_matches
 from app.accounts.repository import AccountRepository
-from app.accounts.schemas import PatientRegistration
-from app.db.models import Patient, Role, User, UserSession
-from app.errors import NotSignedInError
+from app.accounts.schemas import NewStaffMember, PatientRegistration, StaffChanges
+from app.db.models import Doctor, Patient, Role, User, UserSession
+from app.errors import (
+    ConflictError,
+    InvalidInputError,
+    NotFoundError,
+    NotSignedInError,
+)
 
 # Long enough for a full working day.
 SESSION_LENGTH = timedelta(hours=12)
@@ -33,7 +38,7 @@ class AccountService:
             role=Role.PATIENT,
         )
         patient = Patient(user=user, name=details.name, phone=details.phone)
-        self.accounts.add_patient(patient)
+        self.accounts.save(patient)
         self.session.commit()
         return patient
 
@@ -60,6 +65,53 @@ class AccountService:
 
     def list_staff(self) -> list[User]:
         return self.accounts.staff()
+
+    def add_staff(self, details: NewStaffMember) -> User:
+        """Create a staff account. A doctor also gets a room and slot length."""
+        user = User(
+            name=details.name,
+            email=details.email,
+            password_hash=hash_password(details.password),
+            role=details.role,
+        )
+        if details.role == Role.DOCTOR:
+            if details.room is None or details.slot_minutes is None:
+                raise InvalidInputError("A doctor needs a room and slot_minutes")
+            user.doctor = Doctor(room=details.room, slot_minutes=details.slot_minutes)
+        elif details.room is not None or details.slot_minutes is not None:
+            raise InvalidInputError("Only doctors have a room and slot_minutes")
+        self.accounts.save(user)
+        self.session.commit()
+        return user
+
+    def edit_staff(self, admin: User, user_id: int, details: StaffChanges) -> User:
+        """Change the fields that were sent, including deactivating the account."""
+        user = self.accounts.staff_member(user_id)
+        if user is None:
+            raise NotFoundError("Staff member not found")
+        changes = details.model_dump(exclude_unset=True)
+        role = changes.get("role", user.role)
+        active = changes.get("active", user.active)
+
+        # Otherwise the clinic could be left with nobody able to manage staff.
+        if user is admin and (role != Role.ADMIN or not active):
+            raise ConflictError("You cannot remove your own admin access")
+        # A doctor's bookings and queue depend on their doctor record.
+        if role != user.role and Role.DOCTOR in (role, user.role):
+            raise ConflictError("A role cannot be changed to or from Doctor")
+
+        if "room" in changes:
+            if user.doctor is None:
+                raise InvalidInputError("Only doctors have a room")
+            user.doctor.room = changes.pop("room")
+        for field, value in changes.items():
+            setattr(user, field, value)
+        self.accounts.save(user)
+        if not user.active:
+            # Otherwise an old session would work again after reactivation.
+            self.accounts.delete_all_sessions(user.user_id)
+        self.session.commit()
+        return user
 
     def user_for_token(self, token: str) -> User | None:
         return self.accounts.user_by_session(hash_token(token), datetime.now(UTC))

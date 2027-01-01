@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import (
     AfterValidator,
@@ -20,6 +20,9 @@ Phone = Annotated[
 # Lower case, so Ann@example.com and ann@example.com count as one account.
 Email = Annotated[EmailStr, AfterValidator(str.lower)]
 Password = Annotated[str, Field(min_length=8, max_length=128)]
+Room = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=50)
+]
 
 
 class PatientRegistration(BaseModel):
@@ -44,6 +47,33 @@ class SignIn(BaseModel):
     password: Annotated[str, Field(max_length=128)]
 
 
+class NewStaffMember(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: Name
+    email: Email
+    password: Password
+    role: Literal[Role.RECEPTIONIST, Role.DOCTOR, Role.ADMIN]
+    # Required for doctors and not allowed for anyone else. The service checks this.
+    room: Room | None = None
+    slot_minutes: Annotated[int, Field(gt=0, le=480)] | None = None
+
+
+class StaffChanges(BaseModel):
+    """Only the fields that were sent are changed.
+
+    The None defaults mean "not sent". Sending null is rejected.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: Name = None
+    email: Email = None
+    role: Literal[Role.RECEPTIONIST, Role.DOCTOR, Role.ADMIN] = None
+    active: bool = None
+    room: Room = None
+
+
 class StaffMember(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -52,9 +82,14 @@ class StaffMember(BaseModel):
     email: str
     role: Role
     active: bool
+    doctor_id: int | None
+    room: str | None
 
 
 class SignedInUser(BaseModel):
     """What the React app needs to choose a dashboard."""
 
+    model_config = ConfigDict(from_attributes=True)
+
     role: Role
+    doctor_id: int | None

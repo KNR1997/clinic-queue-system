@@ -13,6 +13,12 @@ uv sync
 uv run alembic upgrade head
 ```
 
+Create the first admin. They can then add other staff through the API.
+
+```powershell
+uv run python -m app.accounts.create_admin
+```
+
 ## Run
 
 ```powershell

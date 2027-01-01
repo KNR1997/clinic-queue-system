@@ -1,6 +1,7 @@
 import pytest
 from alembic import command
 from alembic.config import Config
+from argon2 import PasswordHasher
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, make_url, text
 from sqlalchemy.orm import Session
@@ -14,8 +15,14 @@ test_url = dev_url.set(database=f"{dev_url.database}_test")
 settings.database_url = test_url.render_as_string(hide_password=False)
 settings.cookie_secure = True
 
+from app.accounts import passwords  # noqa: E402
+from app.accounts.passwords import hash_password  # noqa: E402
+from app.db.models import Role, User  # noqa: E402
 from app.db.session import engine, get_session  # noqa: E402
 from app.main import app  # noqa: E402
+
+# Hashing is slow on purpose. Use the lightest setting so tests run quickly.
+passwords._hasher = PasswordHasher(time_cost=1, memory_cost=8, parallelism=1)
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -56,3 +63,26 @@ def client(session):
     # HTTPS, because the session cookie is sent only over a secure connection.
     yield TestClient(app, base_url="https://testserver")
     app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def sign_in_as(client, session):
+    """Create an account with the given role, sign in and return its user ID."""
+
+    def sign_in(role: Role) -> int:
+        email, password = f"{role.lower()}@example.com", "correct horse"
+        user = User(
+            name=f"Test {role}",
+            email=email,
+            password_hash=hash_password(password),
+            role=role,
+        )
+        session.add(user)
+        session.commit()
+        response = client.post(
+            "/api/sessions", json={"email": email, "password": password}
+        )
+        assert response.json()["role"] == role
+        return user.user_id
+
+    return sign_in

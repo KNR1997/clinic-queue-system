@@ -9,6 +9,12 @@ class AppError(Exception):
     status_code: int
 
 
+class InvalidInputError(AppError):
+    """Each field is valid alone, but together they break a rule."""
+
+    status_code = 400
+
+
 class NotSignedInError(AppError):
     """We do not know who sent the request."""
 
@@ -19,6 +25,12 @@ class NotAllowedError(AppError):
     """We know who sent the request, but their role may not do this."""
 
     status_code = 403
+
+
+class NotFoundError(AppError):
+    """The record does not exist."""
+
+    status_code = 404
 
 
 class ConflictError(AppError):

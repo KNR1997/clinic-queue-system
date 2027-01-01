@@ -10,7 +10,7 @@ This draft follows the [database design](database-design.md) and [SRS section 6]
 | USER | `name` | Account holder’s name | string | Yes | — | Nonblank |
 | USER | `email` | Sign-in email | string | Yes | — | Unique, stored in lower case |
 | USER | `password_hash` | Salted password hash | string | Yes | — | Never store the plain password, which must be 8 to 128 characters |
-| USER | `role` | Access level | string | Yes | — | Patient, Receptionist, Doctor or Admin |
+| USER | `role` | Access level | string | Yes | — | Patient, Receptionist, Doctor or Admin. Cannot change to or from Doctor |
 | USER | `active` | Sign-in allowed | boolean | Yes | true | Deactivate to block access |
 | USER_SESSION | `token_hash` | Hash of the session cookie | string | Yes | — | PK. Never store the cookie value itself |
 | USER_SESSION | `user_id` | Signed-in account | int | Yes | — | FK to USER |
@@ -22,7 +22,7 @@ This draft follows the [database design](database-design.md) and [SRS section 6]
 | DOCTOR | `doctor_id` | Doctor ID | int | Yes | Generated | PK |
 | DOCTOR | `user_id` | Doctor’s account | int | Yes | — | Unique FK to USER with Doctor role |
 | DOCTOR | `room` | Consultation room | string | Yes | — | Shown with the called ticket number |
-| DOCTOR | `slot_minutes` | Slot length in minutes | int | Yes | — | Greater than 0 |
+| DOCTOR | `slot_minutes` | Slot length in minutes | int | Yes | — | Greater than 0, up to 480 in the API |
 | SCHEDULE | `schedule_id` | Working period ID | int | Yes | Generated | PK |
 | SCHEDULE | `doctor_id` | Scheduled doctor | int | Yes | — | FK to DOCTOR |
 | SCHEDULE | `weekday` | Day of the week | int | Yes | — | 1 (Monday) to 7 (Sunday) |

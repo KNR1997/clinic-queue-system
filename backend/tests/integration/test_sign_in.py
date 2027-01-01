@@ -19,8 +19,9 @@ def test_signing_in_is_remembered_on_later_requests(client):
     signed_in = client.post("/api/sessions", json=CREDENTIALS)
     later = client.get("/api/sessions/current")
 
-    assert (signed_in.status_code, signed_in.json()) == (200, {"role": "Patient"})
-    assert (later.status_code, later.json()) == (200, {"role": "Patient"})
+    patient = {"role": "Patient", "doctor_id": None}
+    assert (signed_in.status_code, signed_in.json()) == (200, patient)
+    assert (later.status_code, later.json()) == (200, patient)
 
 
 def test_email_case_does_not_matter(client):

@@ -2,7 +2,7 @@ from datetime import datetime
 
 from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from app.db.models import Patient, Role, User, UserSession
 from app.errors import ConflictError
@@ -12,13 +12,13 @@ class AccountRepository:
     def __init__(self, session: Session) -> None:
         self.session = session
 
-    def add_patient(self, patient: Patient) -> None:
-        """Insert the patient and their linked user."""
-        self.session.add(patient)
+    def save(self, record: User | Patient) -> None:
+        """Write a new or changed account, along with its linked records."""
+        self.session.add(record)
         try:
             self.session.flush()
         except IntegrityError as error:
-            # The unique constraint also catches two sign-ups at the same moment,
+            # The unique constraint also catches two requests at the same moment,
             # which checking for the email beforehand would miss.
             if error.orig.diag.constraint_name == "uq_users_email":
                 raise ConflictError("This email is already registered") from error
@@ -32,9 +32,15 @@ class AccountRepository:
         return list(
             self.session.scalars(
                 select(User)
+                .options(joinedload(User.doctor))
                 .where(User.role != Role.PATIENT)
                 .order_by(User.name, User.user_id)
             )
+        )
+
+    def staff_member(self, user_id: int) -> User | None:
+        return self.session.scalar(
+            select(User).where(User.user_id == user_id, User.role != Role.PATIENT)
         )
 
     def user_by_session(self, token_hash: str, now: datetime) -> User | None:
@@ -56,6 +62,9 @@ class AccountRepository:
         self.session.execute(
             delete(UserSession).where(UserSession.token_hash == token_hash)
         )
+
+    def delete_all_sessions(self, user_id: int) -> None:
+        self.session.execute(delete(UserSession).where(UserSession.user_id == user_id))
 
     def delete_expired_sessions(self, user_id: int, now: datetime) -> None:
         self.session.execute(

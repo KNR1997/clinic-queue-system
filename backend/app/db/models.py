@@ -1,7 +1,7 @@
 from datetime import datetime
 from enum import StrEnum
 
-from sqlalchemy import DateTime, Enum, ForeignKey, MetaData
+from sqlalchemy import CheckConstraint, DateTime, Enum, ForeignKey, MetaData
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -48,6 +48,30 @@ class User(Base):
         )
     )
     active: Mapped[bool] = mapped_column(default=True)
+
+    doctor: Mapped["Doctor | None"] = relationship(back_populates="user")
+
+    @property
+    def doctor_id(self) -> int | None:
+        return self.doctor.doctor_id if self.doctor else None
+
+    @property
+    def room(self) -> str | None:
+        return self.doctor.room if self.doctor else None
+
+
+class Doctor(Base):
+    """The clinic details of a user whose role is Doctor."""
+
+    __tablename__ = "doctors"
+    __table_args__ = (CheckConstraint("slot_minutes > 0", name="slot_minutes"),)
+
+    doctor_id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.user_id"), unique=True)
+    room: Mapped[str]
+    slot_minutes: Mapped[int]
+
+    user: Mapped[User] = relationship(back_populates="doctor")
 
 
 class UserSession(Base):
