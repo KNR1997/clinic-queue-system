@@ -1,11 +1,12 @@
 from fastapi import APIRouter, Response
 
-from app.accounts.auth import SESSION_COOKIE, CurrentUser, SessionToken
+from app.accounts.auth import SESSION_COOKIE, AdminUser, CurrentUser, SessionToken
 from app.accounts.schemas import (
     PatientRegistration,
     RegisteredPatient,
     SignedInUser,
     SignIn,
+    StaffMember,
 )
 from app.accounts.service import SESSION_LENGTH, AccountService
 from app.config import settings
@@ -58,3 +59,10 @@ def sign_out(
         httponly=True,
         samesite="lax",
     )
+
+
+@router.get("/staff")
+def list_staff(admin: AdminUser, session: SessionDep) -> list[StaffMember]:
+    """List staff accounts. Admins only."""
+    staff = AccountService(session).list_staff()
+    return [StaffMember.model_validate(user) for user in staff]

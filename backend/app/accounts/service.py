@@ -58,6 +58,9 @@ class AccountService:
         self.session.commit()
         return user, token
 
+    def list_staff(self) -> list[User]:
+        return self.accounts.staff()
+
     def user_for_token(self, token: str) -> User | None:
         return self.accounts.user_by_session(hash_token(token), datetime.now(UTC))
 

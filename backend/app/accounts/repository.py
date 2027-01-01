@@ -4,7 +4,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.db.models import Patient, User, UserSession
+from app.db.models import Patient, Role, User, UserSession
 from app.errors import ConflictError
 
 
@@ -26,6 +26,16 @@ class AccountRepository:
 
     def user_by_email(self, email: str) -> User | None:
         return self.session.scalar(select(User).where(User.email == email))
+
+    def staff(self) -> list[User]:
+        """Everyone with an account who is not a patient, including inactive staff."""
+        return list(
+            self.session.scalars(
+                select(User)
+                .where(User.role != Role.PATIENT)
+                .order_by(User.name, User.user_id)
+            )
+        )
 
     def user_by_session(self, token_hash: str, now: datetime) -> User | None:
         """Find an active user from a session that has not expired."""

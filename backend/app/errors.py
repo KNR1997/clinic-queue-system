@@ -3,20 +3,32 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 
-class ConflictError(Exception):
+class AppError(Exception):
+    """A problem to report to the user. Each kind has its own HTTP status."""
+
+    status_code: int
+
+
+class NotSignedInError(AppError):
+    """We do not know who sent the request."""
+
+    status_code = 401
+
+
+class NotAllowedError(AppError):
+    """We know who sent the request, but their role may not do this."""
+
+    status_code = 403
+
+
+class ConflictError(AppError):
     """The request clashes with data that already exists."""
 
-
-class NotSignedInError(Exception):
-    """The request needs a valid sign-in."""
+    status_code = 409
 
 
-def conflict(request: Request, error: ConflictError) -> JSONResponse:
-    return JSONResponse({"detail": str(error)}, status_code=409)
-
-
-def not_signed_in(request: Request, error: NotSignedInError) -> JSONResponse:
-    return JSONResponse({"detail": str(error)}, status_code=401)
+def app_error(request: Request, error: AppError) -> JSONResponse:
+    return JSONResponse({"detail": str(error)}, status_code=error.status_code)
 
 
 def invalid_input(request: Request, error: RequestValidationError) -> JSONResponse:
@@ -33,6 +45,5 @@ def invalid_input(request: Request, error: RequestValidationError) -> JSONRespon
 
 
 def add_error_handlers(app: FastAPI) -> None:
-    app.add_exception_handler(ConflictError, conflict)
-    app.add_exception_handler(NotSignedInError, not_signed_in)
+    app.add_exception_handler(AppError, app_error)
     app.add_exception_handler(RequestValidationError, invalid_input)

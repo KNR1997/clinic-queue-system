@@ -1,14 +1,18 @@
-"""Find out who sent a request. Other features import CurrentUser from here."""
+"""Find out who sent a request and whether their role allows it.
 
+Every feature protects its endpoints with CurrentUser or a role from this file.
+"""
+
+from collections.abc import Callable
 from typing import Annotated
 
 from fastapi import Depends
 from fastapi.security import APIKeyCookie
 
 from app.accounts.service import AccountService
-from app.db.models import User
+from app.db.models import Role, User
 from app.db.session import SessionDep
-from app.errors import NotSignedInError
+from app.errors import NotAllowedError, NotSignedInError
 
 SESSION_COOKIE = "session"
 
@@ -25,3 +29,17 @@ def current_user(session: SessionDep, token: SessionToken) -> User:
 
 
 CurrentUser = Annotated[User, Depends(current_user)]
+
+
+def require_role(*allowed: Role) -> Callable[[User], User]:
+    """Build a check that lets only these roles through."""
+
+    def check_role(user: CurrentUser) -> User:
+        if user.role not in allowed:
+            raise NotAllowedError("Your role does not allow this action")
+        return user
+
+    return check_role
+
+
+AdminUser = Annotated[User, Depends(require_role(Role.ADMIN))]

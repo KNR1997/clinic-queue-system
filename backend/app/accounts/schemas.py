@@ -44,6 +44,16 @@ class SignIn(BaseModel):
     password: Annotated[str, Field(max_length=128)]
 
 
+class StaffMember(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    user_id: int
+    name: str
+    email: str
+    role: Role
+    active: bool
+
+
 class SignedInUser(BaseModel):
     """What the React app needs to choose a dashboard."""
 
