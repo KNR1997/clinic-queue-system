@@ -1,0 +1,30 @@
+# Local development services. Use fictional patient data only.
+name: clinic-queue
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: clinic
+      POSTGRES_PASSWORD: clinic
+      POSTGRES_DB: clinic
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # Check over TCP so the temporary setup server does not count as ready.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "clinic", "-d", "clinic"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Catches outgoing email. Read it at http://127.0.0.1:8026
+  mail:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:1026:1025"
+      - "127.0.0.1:8026:8025"
+
+volumes:
+  db-data:

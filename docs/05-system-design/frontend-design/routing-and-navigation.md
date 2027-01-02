@@ -11,7 +11,7 @@ These proposed [React Router](architecture.md) paths cover [demo stories US-01 t
 | `/` | `AppRoutes` | Open the signed-in user's dashboard or send them to `/sign-in`. |
 | `/sign-in` | `AuthPage` | Patients and staff sign in with `POST /api/sessions`. On success, open their dashboard. On failure, keep the form open and show the error. |
 | `/register` | `AuthPage` | Patients create an account, then return to sign-in. |
-| `/reset-password` | `AuthPage` | Users request a one-time token by email, reset their password and return to sign-in. |
+| `/reset-password` | `AuthPage` | Users request a link by email, choose a new password and return to sign-in. The link opens `/reset-password#token=…`. Read the token after `#`, which browsers do not send to the server. |
 | `/patient` | `PatientDashboard` | Patients book a slot, cancel a booking or track their own tickets. |
 | `/reception` | `ReceptionistDashboard` | Receptionists select a doctor, check in patients, add walk-ins, mark urgent tickets, record missed calls and cancel waiting tickets. |
 | `/doctor` | `DoctorDashboard` | Doctors see their own queue, call the next patient and start or finish a visit. |
@@ -29,4 +29,4 @@ These proposed [React Router](architecture.md) paths cover [demo stories US-01 t
 
 The [demo server](../backend-design/deployment-diagram.md) should serve the React application for browser routes and send `/api` requests to FastAPI. On a fresh load of `/` or a dashboard, wait for the session check before showing private content.
 
-**Proposed API addition.** The [account endpoints](../api-specification.md#accounts-and-schedules) cover sign-in and sign-out. To restore a session after a refresh, `SessionProvider` could call `GET /api/sessions/current`. FastAPI would check the session cookie and return the role and, for doctors, `doctor_id`. A missing or expired session would return `401`.
+To restore a session after a refresh, `SessionProvider` calls [`GET /api/sessions/current`](../api-specification.md#accounts-and-schedules). FastAPI checks the session cookie and returns the role and, for doctors, `doctor_id`. A missing or expired session returns `401`.
