@@ -1,13 +1,16 @@
 import { createContext, useContext } from 'react'
-import type { AuthUser, LoginPayload } from './types'
+import type { Credentials, SessionUser } from './types'
 
 export interface AuthContextValue {
-  user: AuthUser | null
-  isAuthenticated: boolean
-  /** True while restoring the session from a stored token on first load. */
+  /** null when nobody is signed in. */
+  user: SessionUser | null
+  /** True while asking the server who is signed in, after opening or refreshing the page. */
   isRestoring: boolean
-  login: (payload: LoginPayload) => Promise<void>
-  logout: () => void
+  /** True when the server could not answer that question. */
+  restoreFailed: boolean
+  retryRestore: () => void
+  signIn: (credentials: Credentials) => Promise<void>
+  signOut: () => Promise<void>
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)

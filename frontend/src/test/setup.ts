@@ -1,11 +1,10 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup, configure } from '@testing-library/react'
-import { setupServer } from 'msw/node'
 import { afterAll, afterEach, beforeAll } from 'vitest'
-import { db } from '@/mocks/db'
-import { handlers } from '@/mocks/handlers'
+import { signInAs } from './handlers'
+import { server } from './server'
 
-// Lazy route chunks plus mock latency can exceed the 1s default on a cold run.
+// Lazy route chunks can exceed the 1s default on a cold run.
 configure({ asyncUtilTimeout: 5000 })
 
 // antd's responsive helpers (Grid, Table) need matchMedia, which jsdom does not provide.
@@ -30,14 +29,11 @@ globalThis.ResizeObserver ??= class {
   disconnect() {}
 }
 
-// Tests hit the same MSW handlers as the browser mock mode.
-export const server = setupServer(...handlers)
-
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 afterEach(() => {
   cleanup()
   server.resetHandlers()
-  db.reset()
+  signInAs(null)
   localStorage.clear()
 })
 afterAll(() => server.close())

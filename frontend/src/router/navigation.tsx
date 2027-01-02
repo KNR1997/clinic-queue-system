@@ -1,4 +1,4 @@
-import { DashboardOutlined, TeamOutlined } from '@ant-design/icons'
+import { HomeOutlined } from '@ant-design/icons'
 import type { ReactNode } from 'react'
 
 export interface NavItem {
@@ -13,7 +13,4 @@ export interface NavItem {
  *   1. add an entry here
  *   2. add the matching route in router/index.tsx
  */
-export const navItems: NavItem[] = [
-  { path: '/', label: 'Dashboard', icon: <DashboardOutlined /> },
-  { path: '/users', label: 'Users', icon: <TeamOutlined /> },
-]
+export const navItems: NavItem[] = [{ path: '/', label: 'Home', icon: <HomeOutlined /> }]

@@ -14,7 +14,8 @@ from app.db.models import Role, User
 from app.db.session import SessionDep
 from app.errors import NotAllowedError, NotSignedInError
 
-SESSION_COOKIE = "session"
+# Not just "session", because every project on localhost shares the same cookies.
+SESSION_COOKIE = "clinic_session"
 
 SessionToken = Annotated[
     str | None, Depends(APIKeyCookie(name=SESSION_COOKIE, auto_error=False))

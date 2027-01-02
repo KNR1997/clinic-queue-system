@@ -10,9 +10,11 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   server: {
+    // Matches APP_URL in backend/.env, which is used for links in emails.
+    host: '127.0.0.1',
     port: 5173,
-    // When VITE_ENABLE_MOCK=false, point this at your real backend.
-    // proxy: { '/api': { target: 'http://localhost:8080', changeOrigin: true } },
+    // The browser sees one site, so the session cookie works without extra setup.
+    proxy: { '/api': 'http://127.0.0.1:8000' },
   },
   test: {
     environment: 'jsdom',

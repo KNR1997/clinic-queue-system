@@ -10,7 +10,7 @@ export default function NotFoundPage() {
       subTitle="This page does not exist."
       extra={
         <Button type="primary" onClick={() => navigate('/')}>
-          Back to dashboard
+          Back to home
         </Button>
       }
     />

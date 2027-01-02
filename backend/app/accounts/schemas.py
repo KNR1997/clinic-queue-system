@@ -104,9 +104,10 @@ class StaffMember(BaseModel):
 
 
 class SignedInUser(BaseModel):
-    """What the React app needs to choose a dashboard."""
+    """What the React app needs to greet the user and choose a dashboard."""
 
     model_config = ConfigDict(from_attributes=True)
 
+    name: str
     role: Role
     doctor_id: int | None

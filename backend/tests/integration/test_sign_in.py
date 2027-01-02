@@ -3,6 +3,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from sqlalchemy import func, select, update
 
+from app.accounts.auth import SESSION_COOKIE
 from app.db.models import User, UserSession
 
 EMAIL = "nimali@example.com"
@@ -19,7 +20,7 @@ def test_signing_in_is_remembered_on_later_requests(client):
     signed_in = client.post("/api/sessions", json=CREDENTIALS)
     later = client.get("/api/sessions/current")
 
-    patient = {"role": "Patient", "doctor_id": None}
+    patient = {"name": "Nimali Perera", "role": "Patient", "doctor_id": None}
     assert (signed_in.status_code, signed_in.json()) == (200, patient)
     assert (later.status_code, later.json()) == (200, patient)
 
@@ -44,7 +45,7 @@ def test_the_database_does_not_hold_the_token(client, session):
     client.post("/api/sessions", json=CREDENTIALS)
 
     stored = session.scalar(select(UserSession.token_hash))
-    assert stored != client.cookies["session"]
+    assert stored != client.cookies[SESSION_COOKIE]
 
 
 def test_every_failed_sign_in_looks_the_same(client, session):
@@ -68,30 +69,30 @@ def test_requests_without_a_valid_session_are_rejected(client):
     assert client.get("/api/sessions/current").status_code == 401
     assert client.delete("/api/sessions/current").status_code == 401
 
-    client.cookies.set("session", "made-up-token")
+    client.cookies.set(SESSION_COOKIE, "made-up-token")
     assert client.get("/api/sessions/current").status_code == 401
 
 
 def test_signing_out_ends_the_session_on_the_server(client):
     client.post("/api/sessions", json=CREDENTIALS)
-    token = client.cookies["session"]
+    token = client.cookies[SESSION_COOKIE]
 
     assert client.delete("/api/sessions/current").status_code == 204
-    assert "session" not in client.cookies
+    assert SESSION_COOKIE not in client.cookies
 
     # A copy of the old cookie must not work either.
-    client.cookies.set("session", token)
+    client.cookies.set(SESSION_COOKIE, token)
     assert client.get("/api/sessions/current").status_code == 401
 
 
 def test_signing_out_leaves_other_devices_signed_in(client):
     client.post("/api/sessions", json=CREDENTIALS)
-    phone = client.cookies["session"]
+    phone = client.cookies[SESSION_COOKIE]
     client.cookies.clear()
     client.post("/api/sessions", json=CREDENTIALS)
     client.delete("/api/sessions/current")
 
-    client.cookies.set("session", phone)
+    client.cookies.set(SESSION_COOKIE, phone)
     assert client.get("/api/sessions/current").status_code == 200
 
 
@@ -113,3 +114,10 @@ def test_deactivating_an_account_ends_its_access_immediately(client, session):
     session.commit()
 
     assert client.get("/api/sessions/current").status_code == 401
+
+
+def test_another_projects_session_cookie_is_ignored(client):
+    client.post("/api/sessions", json=CREDENTIALS)
+    client.cookies.set("session", "from-another-project")
+
+    assert client.get("/api/sessions/current").status_code == 200

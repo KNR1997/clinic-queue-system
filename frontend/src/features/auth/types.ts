@@ -1,16 +1,13 @@
-export interface AuthUser {
-  id: string
+export type Role = 'Patient' | 'Receptionist' | 'Doctor' | 'Admin'
+
+/** Field names match the API. */
+export interface SessionUser {
   name: string
-  email: string
-  role: 'admin' | 'editor' | 'viewer'
+  role: Role
+  doctor_id: number | null
 }
 
-export interface LoginPayload {
+export interface Credentials {
   email: string
   password: string
-}
-
-export interface LoginResponse {
-  token: string
-  user: AuthUser
 }

@@ -7,6 +7,7 @@ import {
   UserOutlined,
 } from '@ant-design/icons'
 import {
+  App,
   Avatar,
   Button,
   Dropdown,
@@ -21,8 +22,9 @@ import {
 } from 'antd'
 import { Suspense, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router'
-import { env } from '@/config/env'
+import { APP_TITLE } from '@/appTitle'
 import { useAuth } from '@/features/auth/AuthContext'
+import { getErrorMessage } from '@/lib/http'
 import { PageLoader } from '@/pages/PageLoader'
 import { navItems, type NavItem } from '@/router/navigation'
 import { useThemeMode } from '@/theme/ThemeModeContext'
@@ -40,7 +42,7 @@ function toMenuItems(items: NavItem[]): MenuItem[] {
   }))
 }
 
-/** Longest nav path that prefixes the current URL, so /users/42 still highlights "Users". */
+/** Longest nav path that prefixes the current URL, so /staff/42 still highlights "Staff". */
 function findSelectedKey(pathname: string, items: NavItem[]): string {
   const flat = items.flatMap((i) => [i, ...(i.children ?? [])])
   const match = flat
@@ -55,15 +57,25 @@ export function AdminLayout() {
   const [collapsed, setCollapsed] = useState(false)
   const { token } = theme.useToken()
   const { mode, toggle } = useThemeMode()
-  const { user, logout } = useAuth()
+  const { user, signOut } = useAuth()
+  const { message } = App.useApp()
   const navigate = useNavigate()
   const { pathname } = useLocation()
 
   // On small screens the sider starts hidden and overlays content when opened.
   const siderCollapsed = isMobile ? !collapsed : collapsed
 
+  const onSignOut = async () => {
+    try {
+      await signOut()
+    } catch (e) {
+      // Say so, because on a shared computer the session is still open.
+      message.error(`You are still signed in. ${getErrorMessage(e)}`)
+    }
+  }
+
   const userMenu: MenuProps['items'] = [
-    { key: 'logout', icon: <LogoutOutlined />, label: 'Log out', onClick: logout },
+    { key: 'sign-out', icon: <LogoutOutlined />, label: 'Sign out', onClick: onSignOut },
   ]
 
   return (
@@ -85,7 +97,7 @@ export function AdminLayout() {
           justify="center"
           style={{ height: 64, fontWeight: 600, fontSize: 16, whiteSpace: 'nowrap' }}
         >
-          {siderCollapsed ? 'AP' : env.appTitle}
+          {siderCollapsed ? 'CQ' : APP_TITLE}
         </Flex>
         <Menu
           theme="light"
@@ -132,7 +144,7 @@ export function AdminLayout() {
               <Button type="text" style={{ height: 'auto', padding: '4px 8px' }}>
                 <Flex align="center" gap={8}>
                   <Avatar size="small" icon={<UserOutlined />} />
-                  {!isMobile && <Typography.Text>{user?.name ?? 'Account'}</Typography.Text>}
+                  {!isMobile && <Typography.Text>{user?.name}</Typography.Text>}
                 </Flex>
               </Button>
             </Dropdown>

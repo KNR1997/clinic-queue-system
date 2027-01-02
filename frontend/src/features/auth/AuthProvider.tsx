@@ -1,53 +1,53 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { tokenStorage } from '@/lib/tokenStorage'
+import { useCallback, useEffect, useMemo, type ReactNode } from 'react'
+import { onSessionEnded } from '@/lib/http'
 import { authApi } from './api'
 import { AuthContext, type AuthContextValue } from './AuthContext'
-import type { LoginPayload } from './types'
+import type { Credentials } from './types'
 
-const meQueryKey = ['auth', 'me'] as const
+const currentUserKey = ['currentUser'] as const
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
-  const [token, setToken] = useState<string | null>(() => tokenStorage.get())
 
-  // The token is the source of truth; /auth/me restores the user profile after a reload.
-  const meQuery = useQuery({
-    queryKey: meQueryKey,
-    queryFn: authApi.me,
-    enabled: !!token,
+  // JavaScript cannot read the session cookie, so ask the server who is signed in.
+  const { data, isPending, isError, refetch } = useQuery({
+    queryKey: currentUserKey,
+    queryFn: authApi.currentUser,
     retry: false,
     staleTime: Infinity,
   })
 
-  const logout = useCallback(() => {
-    tokenStorage.clear()
-    setToken(null)
-    queryClient.clear()
+  const forgetUser = useCallback(() => {
+    queryClient.setQueryData(currentUserKey, null)
+    // Do not leave one person's data in memory for the next person.
+    queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== currentUserKey[0] })
   }, [queryClient])
 
-  // A 401 from any request logs the user out.
-  useEffect(() => tokenStorage.onUnauthorized(logout), [logout])
+  useEffect(() => onSessionEnded(forgetUser), [forgetUser])
 
-  const login = useCallback(
-    async (payload: LoginPayload) => {
-      const res = await authApi.login(payload)
-      tokenStorage.set(res.token)
-      queryClient.setQueryData(meQueryKey, res.user)
-      setToken(res.token)
+  const signIn = useCallback(
+    async (credentials: Credentials) => {
+      queryClient.setQueryData(currentUserKey, await authApi.signIn(credentials))
     },
     [queryClient],
   )
 
+  const signOut = useCallback(async () => {
+    await authApi.signOut()
+    forgetUser()
+  }, [forgetUser])
+
   const value = useMemo<AuthContextValue>(
     () => ({
-      user: meQuery.data ?? null,
-      isAuthenticated: !!token,
-      isRestoring: !!token && meQuery.isPending,
-      login,
-      logout,
+      user: data ?? null,
+      isRestoring: isPending,
+      restoreFailed: isError,
+      retryRestore: () => void refetch(),
+      signIn,
+      signOut,
     }),
-    [token, meQuery.data, meQuery.isPending, login, logout],
+    [data, isPending, isError, refetch, signIn, signOut],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

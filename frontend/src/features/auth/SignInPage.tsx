@@ -1,32 +1,34 @@
 import { LockOutlined, MailOutlined } from '@ant-design/icons'
 import { Alert, Button, Card, Flex, Form, Input, Typography, theme } from 'antd'
 import { useState } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router'
-import { env } from '@/config/env'
+import { Navigate, useLocation } from 'react-router'
+import { APP_TITLE } from '@/appTitle'
 import { getErrorMessage } from '@/lib/http'
+import { PageLoader } from '@/pages/PageLoader'
 import { useAuth } from './AuthContext'
-import type { LoginPayload } from './types'
+import type { Credentials } from './types'
 
-export default function LoginPage() {
-  const { login, isAuthenticated } = useAuth()
-  const navigate = useNavigate()
+export default function SignInPage() {
+  const { user, isRestoring, signIn } = useAuth()
   const location = useLocation()
   const { token } = theme.useToken()
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
 
-  const from = (location.state as { from?: string } | null)?.from ?? '/'
+  if (isRestoring) return <PageLoader />
+  if (user) {
+    // Return to the page that asked for the sign-in.
+    const from = (location.state as { from?: string } | null)?.from ?? '/'
+    return <Navigate to={from} replace />
+  }
 
-  if (isAuthenticated) return <Navigate to={from} replace />
-
-  const onFinish = async (values: LoginPayload) => {
+  const onFinish = async (credentials: Credentials) => {
     setError(null)
     setSubmitting(true)
     try {
-      await login(values)
-      navigate(from, { replace: true })
+      await signIn(credentials)
     } catch (e) {
-      setError(getErrorMessage(e, 'Login failed'))
+      setError(getErrorMessage(e))
     } finally {
       setSubmitting(false)
     }
@@ -39,22 +41,14 @@ export default function LoginPage() {
       style={{ minHeight: '100vh', padding: 16, background: token.colorBgLayout }}
     >
       <Card style={{ width: '100%', maxWidth: 400 }}>
-        <Typography.Title level={3} style={{ marginTop: 0 }}>
-          {env.appTitle}
+        <Typography.Title level={1} style={{ marginTop: 0, fontSize: token.fontSizeHeading3 }}>
+          {APP_TITLE}
         </Typography.Title>
         <Typography.Paragraph type="secondary">Sign in to continue</Typography.Paragraph>
 
-        {env.enableMock && (
-          <Alert
-            type="info"
-            showIcon
-            style={{ marginBottom: 16 }}
-            title="Mock mode: admin@example.com / admin123"
-          />
-        )}
         {error && <Alert type="error" showIcon style={{ marginBottom: 16 }} title={error} />}
 
-        <Form<LoginPayload> layout="vertical" onFinish={onFinish} requiredMark={false}>
+        <Form<Credentials> layout="vertical" onFinish={onFinish} requiredMark={false}>
           <Form.Item
             label="Email"
             name="email"

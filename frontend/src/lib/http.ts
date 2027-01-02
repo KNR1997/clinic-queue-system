@@ -1,34 +1,34 @@
 import axios, { type AxiosError } from 'axios'
-import { env } from '@/config/env'
-import { tokenStorage } from './tokenStorage'
 
-export const http = axios.create({
-  baseURL: env.apiBaseUrl,
-  timeout: 15_000,
-})
+// The browser adds the session cookie to these requests by itself.
+export const http = axios.create({ baseURL: '/api', timeout: 15_000 })
 
-http.interceptors.request.use((config) => {
-  const token = tokenStorage.get()
-  if (token) config.headers.Authorization = `Bearer ${token}`
-  return config
-})
+let handleSessionEnded = () => {}
 
-http.interceptors.response.use(
-  (response) => response,
-  (error: AxiosError) => {
-    if (error.response?.status === 401 && tokenStorage.get()) {
-      tokenStorage.clear()
-      tokenStorage.emitUnauthorized()
-    }
-    return Promise.reject(error)
-  },
-)
-
-/** Pulls a human-readable message out of an API error for toasts and form errors. */
-export function getErrorMessage(error: unknown, fallback = 'Something went wrong'): string {
-  if (axios.isAxiosError<{ message?: string }>(error)) {
-    return error.response?.data?.message ?? error.message ?? fallback
+/** Sets what happens when the server says the user is no longer signed in. */
+export function onSessionEnded(handler: () => void) {
+  handleSessionEnded = handler
+  return () => {
+    handleSessionEnded = () => {}
   }
-  if (error instanceof Error) return error.message
+}
+
+http.interceptors.response.use(undefined, (error: AxiosError) => {
+  // A 401 from /sessions is a wrong password or "not signed in yet", not an expired session.
+  const isSessionRequest = error.config?.url?.startsWith('/sessions')
+  if (error.response?.status === 401 && !isSessionRequest) handleSessionEnded()
+  return Promise.reject(error)
+})
+
+export function hasStatus(error: unknown, status: number) {
+  return axios.isAxiosError(error) && error.response?.status === status
+}
+
+/** Gets a message to show the user from a failed request. */
+export function getErrorMessage(error: unknown, fallback = 'Something went wrong. Try again.') {
+  if (axios.isAxiosError<{ detail?: string }>(error)) {
+    if (!error.response) return 'Cannot reach the clinic server. Check your connection.'
+    return error.response.data?.detail ?? fallback
+  }
   return fallback
 }

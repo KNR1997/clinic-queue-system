@@ -1,75 +1,31 @@
-# Admin Panel Template
+# Clinic queue frontend
 
-Reusable admin panel starter: **React 19 + Vite 8 + TypeScript + Ant Design 6**, with routing, auth, data fetching, theming, mocks and tests already wired.
+React, TypeScript and Ant Design, built with Vite. It started from an admin template and follows the [frontend design](../docs/05-system-design/frontend-design/architecture.md).
 
-## Quick start
+## Run
 
-```bash
+Start the [backend](../backend/README.md) first. You need [pnpm](https://pnpm.io/). Run these from `frontend/`.
+
+```powershell
 pnpm install
-pnpm dev            # http://localhost:5173
+pnpm dev
 ```
 
-In dev, the API is mocked by MSW. Log in with `admin@example.com` / `admin123` (mock-only credentials).
+Open http://127.0.0.1:5173. Vite forwards every `/api` request to the backend on port 8000, so the browser sees one site and the session cookie works.
 
-| Script                              | What it does                                          |
-| ----------------------------------- | ----------------------------------------------------- |
-| `pnpm dev`                          | Dev server with HMR                                   |
-| `pnpm build`                        | Typecheck + production build to `dist/`               |
-| `pnpm test` / `pnpm test:watch`     | Vitest + Testing Library (uses the same MSW handlers) |
-| `pnpm lint` / `pnpm lint:fix`       | ESLint                                                |
-| `pnpm format` / `pnpm format:check` | Prettier                                              |
-| `pnpm typecheck`                    | `tsc -b`                                              |
+## Check
 
-## Stack
+| Command       | What it does                                          |
+| ------------- | ----------------------------------------------------- |
+| `pnpm test`   | Run the tests. They use fake replies, not the backend |
+| `pnpm lint`   | Find likely mistakes                                  |
+| `pnpm format` | Format the code                                       |
+| `pnpm build`  | Check types and build into `dist/`                    |
 
-| Concern      | Choice                                                    |
-| ------------ | --------------------------------------------------------- |
-| UI           | antd 6 + @ant-design/icons                                |
-| Routing      | react-router (data router, lazy pages, auth guard)        |
-| Server state | TanStack Query + axios                                    |
-| Mock backend | MSW (browser in dev, node in tests)                       |
-| Theming      | antd tokens + light/dark algorithm, persisted per browser |
-| Tests        | Vitest, jsdom, Testing Library                            |
+## Add a page
 
-## Structure
-
-```
-src/
-  config/env.ts          typed access to VITE_* variables
-  lib/                   http client (auth header, 401 → logout), query client, token storage
-  theme/                 tokens.ts (brand colors), ThemeProvider (light/dark)
-  router/                route table, navigation.tsx (sidebar menu), RequireAuth guard
-  layouts/AdminLayout    sider + header + content shell, responsive
-  features/<name>/       one folder per feature: types, api, hooks, pages, tests
-    auth/                login page, AuthProvider, useAuth()
-    users/               sample CRUD: table, search, pagination, create/edit drawer, delete
-    dashboard/           stat cards
-  mocks/                 MSW handlers + in-memory db
-  pages/                 404, route error, loaders
-  test/                  test setup + renderApp() helper
-```
-
-## Common tasks
-
-**Add a page**
-
-1. Create `src/features/<name>/<Name>Page.tsx` (default export).
-2. Add a lazy import in `src/router/lazyPages.ts` and a route in `src/router/index.tsx`.
+1. Create `src/features/<name>/<Name>Page.tsx` with a default export.
+2. Add it to `src/router/lazyPages.ts` and `src/router/index.tsx`.
 3. Add a menu entry in `src/router/navigation.tsx`.
 
-**Add a CRUD resource**: copy `src/features/users` (types, api, hooks, page, drawer), rename, and add MSW handlers in `src/mocks/handlers.ts` until the real endpoint exists.
-
-**Rebrand**: edit `src/theme/tokens.ts` (`colorPrimary`, `borderRadius`, component tokens) and `VITE_APP_TITLE`.
-
-**Connect a real backend**
-
-1. Set `VITE_ENABLE_MOCK=false` in `.env.development` (or `.env.development.local`).
-2. Either set `VITE_API_BASE_URL` to the absolute API URL, or keep `/api` and uncomment `server.proxy` in `vite.config.ts`.
-3. Adjust `src/features/auth/api.ts` if your login/me endpoints differ. The client expects `{ token, user }` from login and sends `Authorization: Bearer <token>`.
-
-## Notes and tradeoffs
-
-- **TypeScript is pinned to 6.0**, not 7. TS 7 (the native Go compiler) has no JS API yet, so typescript-eslint cannot run on it. If you'd rather have TS 7's speed, swap ESLint for oxlint (what `create-vite` now defaults to) and bump TypeScript.
-- **Token in localStorage** is simple but readable by any XSS. For production, prefer an httpOnly cookie session issued by your backend and drop the Authorization header logic.
-- The main vendor chunk is ~290 kB gzipped (mostly antd). Pages are already split per route; add `build.rolldownOptions` chunking if you need finer control.
-- `public/mockServiceWorker.js` is generated by MSW. Regenerate after MSW upgrades with `pnpm exec msw init public`.
+Put API calls in the feature's `api.ts`, and use `getErrorMessage` from `src/lib/http.ts` to show errors. Add matching fake replies to `src/test/handlers.ts`.
