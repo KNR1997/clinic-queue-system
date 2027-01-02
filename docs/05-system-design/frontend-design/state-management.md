@@ -12,7 +12,7 @@
 | Live data | One `useLiveView` per active view | Hold the latest authorized data and connection status. Pass them to [child components](component-hierarchy.md) as props. |
 | Available actions | Components derive these from the current ticket | `TicketCard` offers cancellation while **Booked** and shows position and wait while **Waiting**. |
 
-The browser sends the session cookie. Keep patient and queue data in React memory only. Restoring the role after a reload depends on the [proposed session lookup](routing-and-navigation.md#opening-a-saved-link).
+The browser sends the session cookie. Keep patient and queue data in React memory only. After a reload, the [session lookup](routing-and-navigation.md#opening-a-saved-link) restores the role.
 
 ## Example — Start visit
 

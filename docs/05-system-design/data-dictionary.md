@@ -1,6 +1,6 @@
 # Clinic Queue System — Data Dictionary
 
-This draft follows the [database design](database-design.md) and [SRS section 6](../03-requirements/srs.md). PK means primary key, FK means foreign key and — means no default. A conditional field becomes required when its rule applies.
+This draft follows the [database design](database-design.md) and [SRS section 6](../03-requirements/srs.md). PK means primary key, FK means foreign key and — means no default. A conditional field becomes required when its rule applies. PostgreSQL table names are the lower-case plurals of these entities, such as `users` and `patients`.
 
 ## Accounts and schedules
 
@@ -8,10 +8,16 @@ This draft follows the [database design](database-design.md) and [SRS section 6]
 | --- | --- | --- | --- | --- | --- | --- |
 | USER | `user_id` | Account ID | int | Yes | Generated | PK |
 | USER | `name` | Account holder’s name | string | Yes | — | Nonblank |
-| USER | `email` | Sign-in email | string | Yes | — | Unique |
-| USER | `password_hash` | Salted password hash | string | Yes | — | Never store the plain password |
-| USER | `role` | Access level | string | Yes | — | Patient, Receptionist, Doctor or Admin |
+| USER | `email` | Sign-in email | string | Yes | — | Unique, stored in lower case |
+| USER | `password_hash` | Salted password hash | string | Yes | — | Never store the plain password, which must be 8 to 128 characters |
+| USER | `role` | Access level | string | Yes | — | Patient, Receptionist, Doctor or Admin. Cannot change to or from Doctor |
 | USER | `active` | Sign-in allowed | boolean | Yes | true | Deactivate to block access |
+| USER_SESSION | `token_hash` | Hash of the session cookie | string | Yes | — | PK. Never store the cookie value itself |
+| USER_SESSION | `user_id` | Signed-in account | int | Yes | — | FK to USER |
+| USER_SESSION | `expires_at` | When the session ends | datetime | Yes | 12 hours after sign-in | Row deleted on sign-out |
+| PASSWORD_RESET | `token_hash` | Hash of the emailed token | string | Yes | — | PK. Never store the token itself |
+| PASSWORD_RESET | `user_id` | Account to reset | int | Yes | — | FK to USER |
+| PASSWORD_RESET | `expires_at` | When the link stops working | datetime | Yes | 30 minutes after the request | Row deleted once used |
 | PATIENT | `patient_id` | Patient ID | int | Yes | Generated | PK |
 | PATIENT | `user_id` | Linked account | int | No | null | FK to USER, unique when present |
 | PATIENT | `name` | Patient’s name | string | Yes | — | Nonblank |
@@ -19,7 +25,7 @@ This draft follows the [database design](database-design.md) and [SRS section 6]
 | DOCTOR | `doctor_id` | Doctor ID | int | Yes | Generated | PK |
 | DOCTOR | `user_id` | Doctor’s account | int | Yes | — | Unique FK to USER with Doctor role |
 | DOCTOR | `room` | Consultation room | string | Yes | — | Shown with the called ticket number |
-| DOCTOR | `slot_minutes` | Slot length in minutes | int | Yes | — | Greater than 0 |
+| DOCTOR | `slot_minutes` | Slot length in minutes | int | Yes | — | Greater than 0, up to 480 in the API |
 | SCHEDULE | `schedule_id` | Working period ID | int | Yes | Generated | PK |
 | SCHEDULE | `doctor_id` | Scheduled doctor | int | Yes | — | FK to DOCTOR |
 | SCHEDULE | `weekday` | Day of the week | int | Yes | — | 1 (Monday) to 7 (Sunday) |

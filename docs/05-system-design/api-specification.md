@@ -2,7 +2,7 @@
 
 **Draft.** All paths start with `/api`. Use HTTPS and JSON with the [data dictionary](data-dictionary.md) field names. The server checks [role permissions](../03-requirements/user-stories.md) on every request. Patients can access only their own tickets and doctors only their own queues.
 
-Successful requests return `200` unless stated otherwise. Common errors are `400` for invalid input, `401` for missing or invalid sign-in, `403` for denied access, `404` for missing records and `409` for conflicts.
+Successful requests return `200` unless stated otherwise. Common errors are `400` for invalid input, `401` for missing or invalid sign-in, `403` for denied access, `404` for missing records and `409` for conflicts. Every error has a `detail` message. A `400` for invalid fields also lists each `field` and `message` under `errors`, without repeating the submitted values.
 
 ## Accounts and schedules
 
@@ -10,14 +10,17 @@ Successful requests return `200` unless stated otherwise. Common errors are `400
 | --- | --- | --- | --- | --- | --- | --- |
 | Register patient | `POST /patients` | Public | name, email, password, optional phone | 201, patient_id | 409 email taken | FR-1 |
 | Sign in | `POST /sessions` | Public | email, password | Session cookie, role and doctor_id for doctors | 401 invalid or inactive account | FR-1, FR-2 |
+| Check session | `GET /sessions/current` | Signed-in users | — | Role and doctor_id for doctors | 401 missing or expired session | FR-1, FR-2 |
 | Sign out | `DELETE /sessions/current` | Signed-in users | — | 204, session ended | 401 | FR-1 |
-| Request reset | `POST /password-resets` | Public | email | Generic confirmation. Registered users receive a one-time token by email. | 400 | FR-1 |
-| Reset password | `POST /password-resets/confirm` | Public | reset_token, new_password | Confirmation | 400 invalid or expired token | FR-1 |
-| List staff | `GET /staff` | Admin | — | user_id, name, email, role, active | 403 | FR-3 |
-| Add staff | `POST /staff` | Admin | name, email, password, role. Doctors also need room and slot_minutes | 201, user_id and doctor_id for doctors | 409 email taken | FR-3 |
-| Edit or deactivate staff | `PATCH /staff/{user_id}` | Admin | Changed fields or `active: false` | user_id, role, active | 404, 409 | FR-3 |
+| Request reset | `POST /password-resets` | Public | email | Same confirmation for every email. Active users receive a link that works once within 30 minutes. | 400 | FR-1 |
+| Reset password | `POST /password-resets/confirm` | Public | reset_token, new_password | Confirmation. Ends all the user’s sessions. | 400 invalid or expired token | FR-1 |
+| List staff | `GET /staff` | Admin | — | user_id, name, email, role, active, and doctor_id and room for doctors | 403 | FR-3 |
+| Add staff | `POST /staff` | Admin | name, email, password, role. Doctors also need room and slot_minutes | 201, same fields as List staff | 400 missing room or slot_minutes, 409 email taken | FR-3 |
+| Edit or deactivate staff | `PATCH /staff/{user_id}` | Admin | Any of name, email, role, room and active | Same fields as List staff | 400, 404, 409 email taken or change not allowed | FR-3 |
 | View weekly hours | `GET /doctors/{doctor_id}/schedule` | Admin | — | slot_minutes and working periods | 404 | FR-4 |
 | Set weekly hours | `PUT /doctors/{doctor_id}/schedule` | Admin | slot_minutes and periods with weekday, start_time, end_time | Saved schedule. Gaps are breaks. | 400 overlapping periods | FR-4 |
+
+Create the first admin with the setup command in the [backend README](../../backend/README.md), because only an admin can add staff. Admins cannot deactivate themselves or give up their own admin role. A role cannot change to or from Doctor, because bookings and queues depend on the doctor record. Deactivating an account ends its sessions immediately.
 
 ## Booking and queue actions
 
