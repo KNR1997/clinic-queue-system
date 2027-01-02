@@ -1,6 +1,6 @@
 import { Alert, App, Button, Flex, Form, Input, InputNumber, Select } from 'antd'
-import { useState } from 'react'
-import { getErrorMessage, getFieldErrors } from '@/lib/http'
+import { emailRules, nameRules, newPasswordRules } from '@/features/auth/rules'
+import { useFormSubmit } from '@/lib/useFormSubmit'
 import { useAddStaff, useEditStaff } from './hooks'
 import type { NewStaffMember, StaffMember, StaffRole } from './types'
 
@@ -16,32 +16,19 @@ const roleOptions: { value: StaffRole; label: string }[] = [
   { value: 'Admin', label: 'Admin' },
 ]
 
-// The limits match the API, which checks them again.
 export function StaffForm({ member, onDone }: Props) {
   const [form] = Form.useForm<NewStaffMember>()
   const isDoctor = Form.useWatch('role', form) === 'Doctor'
   const { message } = App.useApp()
   const addStaff = useAddStaff()
   const editStaff = useEditStaff()
-  const [error, setError] = useState<string | null>(null)
-
-  const onFinish = async (values: NewStaffMember) => {
-    setError(null)
-    try {
-      // Hidden fields are left out of values, so only doctors send a room.
-      if (member) await editStaff.mutateAsync({ userId: member.user_id, changes: values })
-      else await addStaff.mutateAsync(values)
-      message.success(member ? `Saved ${values.name}` : `Added ${values.name}`)
-      onDone()
-    } catch (e) {
-      const fieldErrors = getFieldErrors(e)
-      if (fieldErrors.length > 0) {
-        form.setFields(fieldErrors as Parameters<typeof form.setFields>[0])
-      } else {
-        setError(getErrorMessage(e))
-      }
-    }
-  }
+  const { onFinish, error, submitting } = useFormSubmit(form, async (values) => {
+    // Hidden fields are left out of values, so only doctors send a room.
+    if (member) await editStaff.mutateAsync({ userId: member.user_id, changes: values })
+    else await addStaff.mutateAsync(values)
+    message.success(member ? `Saved ${values.name}` : `Added ${values.name}`)
+    onDone()
+  })
 
   return (
     <Form<NewStaffMember>
@@ -56,21 +43,10 @@ export function StaffForm({ member, onDone }: Props) {
     >
       {error && <Alert type="error" showIcon style={{ marginBottom: 16 }} title={error} />}
 
-      <Form.Item
-        name="name"
-        label="Name"
-        rules={[
-          { required: true, whitespace: true, message: 'Enter a name' },
-          { max: 100, message: 'Use up to 100 characters' },
-        ]}
-      >
+      <Form.Item name="name" label="Name" rules={nameRules}>
         <Input autoComplete="off" />
       </Form.Item>
-      <Form.Item
-        name="email"
-        label="Email"
-        rules={[{ required: true, type: 'email', message: 'Enter a valid email' }]}
-      >
+      <Form.Item name="email" label="Email" rules={emailRules}>
         <Input autoComplete="off" />
       </Form.Item>
       {!member && (
@@ -78,7 +54,7 @@ export function StaffForm({ member, onDone }: Props) {
           name="password"
           label="Password"
           extra="They sign in with this. Use at least 8 characters."
-          rules={[{ required: true, min: 8, max: 128, message: 'Use 8 to 128 characters' }]}
+          rules={newPasswordRules}
         >
           <Input.Password autoComplete="new-password" />
         </Form.Item>
@@ -130,11 +106,7 @@ export function StaffForm({ member, onDone }: Props) {
 
       <Flex justify="end" gap={8}>
         <Button onClick={onDone}>Cancel</Button>
-        <Button
-          type="primary"
-          htmlType="submit"
-          loading={addStaff.isPending || editStaff.isPending}
-        >
+        <Button type="primary" htmlType="submit" loading={submitting}>
           {member ? 'Save' : 'Add'}
         </Button>
       </Flex>

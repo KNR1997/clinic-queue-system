@@ -21,5 +21,8 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     css: false,
+    // Longer than asyncUtilTimeout in setup.ts, so a failure names the missing element. The first
+    // test in each file also loads the page code.
+    testTimeout: 20_000,
   },
 })

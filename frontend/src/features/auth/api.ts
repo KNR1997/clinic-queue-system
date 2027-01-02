@@ -1,9 +1,13 @@
 import { hasStatus, http } from '@/lib/http'
-import type { Credentials, SessionUser } from './types'
+import type { Credentials, NewPassword, PatientRegistration, SessionUser } from './types'
 
 export const currentUserKey = ['currentUser'] as const
 
 export const authApi = {
+  register: async (details: PatientRegistration) => {
+    await http.post('/patients', details)
+  },
+
   signIn: (credentials: Credentials) =>
     http.post<SessionUser>('/sessions', credentials).then((r) => r.data),
 
@@ -25,4 +29,11 @@ export const authApi = {
       if (!hasStatus(error, 401)) throw error
     }
   },
+
+  /** Returns a confirmation that is the same whether or not the email has an account. */
+  requestPasswordReset: (email: string) =>
+    http.post<{ message: string }>('/password-resets', { email }).then((r) => r.data.message),
+
+  resetPassword: (details: NewPassword) =>
+    http.post<{ message: string }>('/password-resets/confirm', details).then((r) => r.data.message),
 }

@@ -1,10 +1,18 @@
 import { http, HttpResponse } from 'msw'
 import type { NewStaffMember, StaffChanges, StaffMember } from '@/features/admin/types'
-import type { Credentials, SessionUser } from '@/features/auth/types'
+import type {
+  Credentials,
+  NewPassword,
+  PatientRegistration,
+  SessionUser,
+} from '@/features/auth/types'
 
 /** Fake backend for tests. Keep its replies the same as the real API. */
 export const ADMIN: SessionUser = { name: 'Asha Admin', role: 'Admin', doctor_id: null }
 export const CREDENTIALS: Credentials = { email: 'asha@example.com', password: 'correct horse' }
+
+/** Works once, like the one in a reset email. */
+export const RESET_TOKEN = 'token-from-the-email'
 
 // Stands in for the session cookie.
 let signedIn: SessionUser | null = null
@@ -30,10 +38,14 @@ const STAFF: StaffMember[] = [
   },
 ]
 let staff = STAFF
+let password = CREDENTIALS.password
+let resetTokenUsed = false
 
 export function resetFakeBackend() {
   signedIn = null
   staff = STAFF
+  password = CREDENTIALS.password
+  resetTokenUsed = false
 }
 
 export function signInAs(user: SessionUser | null) {
@@ -47,9 +59,37 @@ const emailTaken = (email: string | undefined, userId?: number) =>
 const conflict = (detail: string) => HttpResponse.json({ detail }, { status: 409 })
 
 export const handlers = [
+  http.post('/api/patients', async ({ request }) => {
+    const { email } = (await request.json()) as PatientRegistration
+    if (emailTaken(email)) return conflict('This email is already registered')
+    return HttpResponse.json({ patient_id: 1 }, { status: 201 })
+  }),
+
+  http.post('/api/password-resets', () =>
+    HttpResponse.json({
+      message: 'If this email has an account, we have sent a link to reset it.',
+    }),
+  ),
+
+  http.post('/api/password-resets/confirm', async ({ request }) => {
+    const sent = (await request.json()) as NewPassword
+    if (sent.reset_token !== RESET_TOKEN || resetTokenUsed) {
+      return HttpResponse.json(
+        { detail: 'This reset link is invalid or has expired' },
+        { status: 400 },
+      )
+    }
+    resetTokenUsed = true
+    password = sent.new_password
+    signedIn = null
+    return HttpResponse.json({
+      message: 'Your password has been changed. You can now sign in.',
+    })
+  }),
+
   http.post('/api/sessions', async ({ request }) => {
     const sent = (await request.json()) as Credentials
-    if (sent.email !== CREDENTIALS.email || sent.password !== CREDENTIALS.password) {
+    if (sent.email !== CREDENTIALS.email || sent.password !== password) {
       return HttpResponse.json({ detail: 'Incorrect email or password' }, { status: 401 })
     }
     signedIn = ADMIN

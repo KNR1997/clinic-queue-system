@@ -8,6 +8,8 @@ import {
   NotFoundPage,
   PatientDashboard,
   ReceptionistDashboard,
+  RegisterPage,
+  ResetPasswordPage,
   SignInPage,
   StaffPage,
 } from './lazyPages'
@@ -20,6 +22,8 @@ export const routes: RouteObject[] = [
     errorElement: <RouteError />,
     children: [
       { path: '/sign-in', element: <SignInPage /> },
+      { path: '/register', element: <RegisterPage /> },
+      { path: '/reset-password', element: <ResetPasswordPage /> },
       {
         element: <RequireAuth />,
         children: [

@@ -30,4 +30,4 @@ Open http://127.0.0.1:5173. Vite forwards every `/api` request to the backend on
 
 `RequireRole` only hides pages. The backend must check the role on every request.
 
-Put API calls in the feature's `api.ts`, and use `getErrorMessage` from `src/lib/http.ts` to show errors. Add matching fake replies to `src/test/handlers.ts`.
+Put API calls in the feature's `api.ts`, and use `useFormSubmit` from `src/lib/` in forms to show errors. Add matching fake replies to `src/test/handlers.ts`.

@@ -13,10 +13,13 @@ frontend/
 │   ├── theme/                    # Colors and light or dark mode
 │   ├── lib/
 │   │   ├── http.ts               # Shared axios client, errors and expired sessions
-│   │   └── queryClient.ts        # TanStack Query settings
+│   │   ├── queryClient.ts        # TanStack Query settings
+│   │   └── useFormSubmit.ts      # Send a form and show its errors
 │   ├── features/
 │   │   ├── auth/                 # Sign-in, registration and reset
 │   │   │   ├── SignInPage.tsx
+│   │   │   ├── RegisterPage.tsx
+│   │   │   ├── ResetPasswordPage.tsx
 │   │   │   ├── AuthProvider.tsx  # Share who is signed in
 │   │   │   ├── api.ts            # Requests to the API
 │   │   │   ├── types.ts          # Request and response types
@@ -42,7 +45,7 @@ The `waiting-room/` and `shared/` folders are planned. The `patient/`, `receptio
 | `AppRoutes` | `router/index.tsx` |
 | `RoleGate` | `RequireAuth` checks the sign-in, then `RequireRole` checks the role |
 | `AdminDashboard` | `StaffPage`, with a separate page planned for schedules |
-| `AuthPage` | `SignInPage`, with separate pages planned for registration and reset |
+| `AuthPage` | `SignInPage`, `RegisterPage` and `ResetPasswordPage` |
 
 ## Conventions
 
