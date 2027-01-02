@@ -86,6 +86,17 @@ class UserSession(Base):
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class PasswordReset(Base):
+    """A one-time link to set a new password. Using it deletes the row."""
+
+    __tablename__ = "password_resets"
+
+    # Only the hash is kept, for the same reason as in UserSession.
+    token_hash: Mapped[str] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.user_id"), index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class Patient(Base):
     """A person being seen, with or without an account."""
 

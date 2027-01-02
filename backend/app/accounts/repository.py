@@ -4,7 +4,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload
 
-from app.db.models import Patient, Role, User, UserSession
+from app.db.models import PasswordReset, Patient, Role, User, UserSession
 from app.errors import ConflictError
 
 
@@ -71,4 +71,27 @@ class AccountRepository:
             delete(UserSession).where(
                 UserSession.user_id == user_id, UserSession.expires_at <= now
             )
+        )
+
+    def add_password_reset(self, reset: PasswordReset) -> None:
+        self.session.add(reset)
+
+    def use_password_reset(self, token_hash: str, now: datetime) -> User | None:
+        """Delete the reset and return its user, or None if it is not valid.
+
+        Finding and deleting in one statement means that if two requests use the
+        same link together, only one of them gets the user.
+        """
+        user_id = self.session.scalar(
+            delete(PasswordReset)
+            .where(
+                PasswordReset.token_hash == token_hash, PasswordReset.expires_at > now
+            )
+            .returning(PasswordReset.user_id)
+        )
+        return self.session.get(User, user_id) if user_id else None
+
+    def delete_password_resets(self, user_id: int) -> None:
+        self.session.execute(
+            delete(PasswordReset).where(PasswordReset.user_id == user_id)
         )

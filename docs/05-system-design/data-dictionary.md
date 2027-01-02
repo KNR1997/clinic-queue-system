@@ -15,6 +15,9 @@ This draft follows the [database design](database-design.md) and [SRS section 6]
 | USER_SESSION | `token_hash` | Hash of the session cookie | string | Yes | — | PK. Never store the cookie value itself |
 | USER_SESSION | `user_id` | Signed-in account | int | Yes | — | FK to USER |
 | USER_SESSION | `expires_at` | When the session ends | datetime | Yes | 12 hours after sign-in | Row deleted on sign-out |
+| PASSWORD_RESET | `token_hash` | Hash of the emailed token | string | Yes | — | PK. Never store the token itself |
+| PASSWORD_RESET | `user_id` | Account to reset | int | Yes | — | FK to USER |
+| PASSWORD_RESET | `expires_at` | When the link stops working | datetime | Yes | 30 minutes after the request | Row deleted once used |
 | PATIENT | `patient_id` | Patient ID | int | Yes | Generated | PK |
 | PATIENT | `user_id` | Linked account | int | No | null | FK to USER, unique when present |
 | PATIENT | `name` | Patient’s name | string | Yes | — | Nonblank |

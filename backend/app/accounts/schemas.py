@@ -47,6 +47,23 @@ class SignIn(BaseModel):
     password: Annotated[str, Field(max_length=128)]
 
 
+class PasswordResetRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: Email
+
+
+class NewPassword(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    reset_token: Annotated[str, Field(max_length=128)]
+    new_password: Password
+
+
+class Message(BaseModel):
+    message: str
+
+
 class NewStaffMember(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

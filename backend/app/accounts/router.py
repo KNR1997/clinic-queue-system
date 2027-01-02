@@ -1,8 +1,12 @@
-from fastapi import APIRouter, Response
+from fastapi import APIRouter, BackgroundTasks, Response
 
 from app.accounts.auth import SESSION_COOKIE, AdminUser, CurrentUser, SessionToken
+from app.accounts.emails import send_reset_email
 from app.accounts.schemas import (
+    Message,
+    NewPassword,
     NewStaffMember,
+    PasswordResetRequest,
     PatientRegistration,
     RegisteredPatient,
     SignedInUser,
@@ -61,6 +65,28 @@ def sign_out(
         httponly=True,
         samesite="lax",
     )
+
+
+@router.post("/password-resets")
+def request_password_reset(
+    details: PasswordResetRequest, tasks: BackgroundTasks, session: SessionDep
+) -> Message:
+    """Email a reset link. The reply is the same whether or not the account exists."""
+    token = AccountService(session).request_password_reset(details.email)
+    if token:
+        # Sent after the reply, so a slow mail server does not hold it up or reveal
+        # that the account exists.
+        tasks.add_task(send_reset_email, details.email, token)
+    return Message(
+        message="If this email has an account, we have sent a link to reset it."
+    )
+
+
+@router.post("/password-resets/confirm")
+def reset_password(details: NewPassword, session: SessionDep) -> Message:
+    """Set a new password using the token from the email."""
+    AccountService(session).reset_password(details.reset_token, details.new_password)
+    return Message(message="Your password has been changed. You can now sign in.")
 
 
 @router.get("/staff")

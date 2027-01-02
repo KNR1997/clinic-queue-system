@@ -27,6 +27,7 @@ uv run uvicorn app.main:app --reload
 
 - Health check: http://127.0.0.1:8000/api/health
 - API docs: http://127.0.0.1:8000/api/docs
+- Emails sent by the app: http://127.0.0.1:8026 (nothing leaves your computer)
 
 ## Test
 

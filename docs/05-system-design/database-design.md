@@ -10,6 +10,7 @@ The diagram shows selected fields from [SRS section 6](../03-requirements/srs.md
 erDiagram
     USER o|--o| PATIENT : "has profile"
     USER ||--o{ USER_SESSION : "signed in with"
+    USER ||--o{ PASSWORD_RESET : requests
     USER ||--o| DOCTOR : "has profile"
     DOCTOR ||--o{ SCHEDULE : works
     DOCTOR ||--o{ APPOINTMENT : "booked for"
@@ -29,6 +30,11 @@ erDiagram
         boolean active
     }
     USER_SESSION {
+        string token_hash PK
+        int user_id FK
+        datetime expires_at
+    }
+    PASSWORD_RESET {
         string token_hash PK
         int user_id FK
         datetime expires_at

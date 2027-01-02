@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.accounts.passwords import hash_password, password_matches
 from app.accounts.repository import AccountRepository
 from app.accounts.schemas import NewStaffMember, PatientRegistration, StaffChanges
-from app.db.models import Doctor, Patient, Role, User, UserSession
+from app.db.models import Doctor, PasswordReset, Patient, Role, User, UserSession
 from app.errors import (
     ConflictError,
     InvalidInputError,
@@ -17,6 +17,7 @@ from app.errors import (
 
 # Long enough for a full working day.
 SESSION_LENGTH = timedelta(hours=12)
+RESET_LENGTH = timedelta(minutes=30)
 
 
 def hash_token(token: str) -> str:
@@ -108,8 +109,9 @@ class AccountService:
             setattr(user, field, value)
         self.accounts.save(user)
         if not user.active:
-            # Otherwise an old session would work again after reactivation.
+            # Otherwise an old session or reset link would work after reactivation.
             self.accounts.delete_all_sessions(user.user_id)
+            self.accounts.delete_password_resets(user.user_id)
         self.session.commit()
         return user
 
@@ -118,4 +120,31 @@ class AccountService:
 
     def sign_out(self, token: str) -> None:
         self.accounts.delete_session(hash_token(token))
+        self.session.commit()
+
+    def request_password_reset(self, email: str) -> str | None:
+        """Return a one-time token to email, or None if nobody can use one."""
+        user = self.accounts.user_by_email(email)
+        if user is None or not user.active:
+            return None
+        token = secrets.token_urlsafe(32)
+        # Only the newest link works.
+        self.accounts.delete_password_resets(user.user_id)
+        self.accounts.add_password_reset(
+            PasswordReset(
+                token_hash=hash_token(token),
+                user_id=user.user_id,
+                expires_at=datetime.now(UTC) + RESET_LENGTH,
+            )
+        )
+        self.session.commit()
+        return token
+
+    def reset_password(self, token: str, new_password: str) -> None:
+        user = self.accounts.use_password_reset(hash_token(token), datetime.now(UTC))
+        if user is None:
+            raise InvalidInputError("This reset link is invalid or has expired")
+        user.password_hash = hash_password(new_password)
+        # Sign out everywhere, in case someone else knew the old password.
+        self.accounts.delete_all_sessions(user.user_id)
         self.session.commit()

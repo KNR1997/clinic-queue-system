@@ -12,8 +12,8 @@ Successful requests return `200` unless stated otherwise. Common errors are `400
 | Sign in | `POST /sessions` | Public | email, password | Session cookie, role and doctor_id for doctors | 401 invalid or inactive account | FR-1, FR-2 |
 | Check session | `GET /sessions/current` | Signed-in users | — | Role and doctor_id for doctors | 401 missing or expired session | FR-1, FR-2 |
 | Sign out | `DELETE /sessions/current` | Signed-in users | — | 204, session ended | 401 | FR-1 |
-| Request reset | `POST /password-resets` | Public | email | Generic confirmation. Registered users receive a one-time token by email. | 400 | FR-1 |
-| Reset password | `POST /password-resets/confirm` | Public | reset_token, new_password | Confirmation | 400 invalid or expired token | FR-1 |
+| Request reset | `POST /password-resets` | Public | email | Same confirmation for every email. Active users receive a link that works once within 30 minutes. | 400 | FR-1 |
+| Reset password | `POST /password-resets/confirm` | Public | reset_token, new_password | Confirmation. Ends all the user’s sessions. | 400 invalid or expired token | FR-1 |
 | List staff | `GET /staff` | Admin | — | user_id, name, email, role, active, and doctor_id and room for doctors | 403 | FR-3 |
 | Add staff | `POST /staff` | Admin | name, email, password, role. Doctors also need room and slot_minutes | 201, same fields as List staff | 400 missing room or slot_minutes, 409 email taken | FR-3 |
 | Edit or deactivate staff | `PATCH /staff/{user_id}` | Admin | Any of name, email, role, room and active | Same fields as List staff | 400, 404, 409 email taken or change not allowed | FR-3 |
