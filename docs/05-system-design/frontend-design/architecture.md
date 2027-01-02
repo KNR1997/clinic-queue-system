@@ -21,9 +21,9 @@ The [component hierarchy](component-hierarchy.md) shows how each page combines s
 | Area | Proposed approach |
 | --- | --- |
 | Navigation | Use [React Router](routing-and-navigation.md) to open the appropriate [screens](../ui-ux/README.md) after sign-in. The waiting room has a public route. FastAPI checks permissions and ticket ownership on every request. |
-| Components | Group pages by feature. Patients use a booking form and `TicketCard`. Receptionists and doctors share a `QueueTable` with different controls. Administrators manage staff and schedules. |
+| Components | Build screens from Ant Design components and group pages by feature. Patients use a booking form and `TicketCard`. Receptionists and doctors share a `QueueTable` with different controls. Administrators manage staff and schedules. |
 | State | The [state management design](state-management.md) keeps form inputs local and shares the signed-in role and doctor ID through React Context. FastAPI determines ticket states, queue order and [wait estimates](../algorithms.md). |
-| API access | Custom hooks manage loading, errors and updates. A [shared TypeScript client](api-integration.md) uses `fetch` for [API requests](../api-specification.md) with the session cookie and `EventSource` for Server-Sent Events (SSE). |
+| API access | TanStack Query hooks manage loading, errors and updates. A [shared TypeScript client](api-integration.md) uses `axios` for [API requests](../api-specification.md) with the session cookie and `EventSource` for Server-Sent Events (SSE). |
 
 ## Live updates
 

@@ -71,6 +71,7 @@ def test_a_doctor_is_told_their_doctor_id_at_sign_in(add):
     browser, _ = sign_in(DOCTOR)
 
     assert browser.get("/api/sessions/current").json() == {
+        "name": "Dr Silva",
         "role": "Doctor",
         "doctor_id": member["doctor_id"],
     }

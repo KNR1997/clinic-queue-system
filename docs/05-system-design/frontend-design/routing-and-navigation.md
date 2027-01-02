@@ -1,6 +1,6 @@
 # Clinic Queue System — Routing and Navigation
 
-These proposed [React Router](architecture.md) paths cover [demo stories US-01 to US-13](../../03-requirements/user-stories.md). Each signed-in role has one dashboard. The waiting room opens directly without signing in.
+These proposed [React Router](architecture.md) paths cover [demo stories US-01 to US-13](../../03-requirements/user-stories.md). Each signed-in role has its own starting page. The waiting room opens directly without signing in.
 
 ![Home and dashboard links lead to sign-in or the user's own dashboard. Registration and password reset return to sign-in. The public waiting room opens separately.](routing-and-navigation.svg)
 
@@ -9,13 +9,14 @@ These proposed [React Router](architecture.md) paths cover [demo stories US-01 t
 | Path | [React component](component-hierarchy.md) | Who can open it and what happens |
 | --- | --- | --- |
 | `/` | `AppRoutes` | Open the signed-in user's dashboard or send them to `/sign-in`. |
-| `/sign-in` | `AuthPage` | Patients and staff sign in with `POST /api/sessions`. On success, open their dashboard. On failure, keep the form open and show the error. |
-| `/register` | `AuthPage` | Patients create an account, then return to sign-in. |
-| `/reset-password` | `AuthPage` | Users request a link by email, choose a new password and return to sign-in. The link opens `/reset-password#token=…`. Read the token after `#`, which browsers do not send to the server. |
+| `/sign-in` | `SignInPage` | Patients and staff sign in with `POST /api/sessions`. On success, open their dashboard. On failure, keep the form open and show the error. |
+| `/register` | `RegisterPage` | Patients create an account, then return to sign-in. |
+| `/reset-password` | `ResetPasswordPage` | Users request a link by email, choose a new password and return to sign-in. The link opens `/reset-password#token=…`. Read the token after `#`, which browsers do not send to the server. |
 | `/patient` | `PatientDashboard` | Patients book a slot, cancel a booking or track their own tickets. |
 | `/reception` | `ReceptionistDashboard` | Receptionists select a doctor, check in patients, add walk-ins, mark urgent tickets, record missed calls and cancel waiting tickets. |
 | `/doctor` | `DoctorDashboard` | Doctors see their own queue, call the next patient and start or finish a visit. |
-| `/admin` | `AdminDashboard` | Administrators manage staff accounts and edit doctors’ schedules. |
+| `/admin` | — | Open `/admin/staff`. A schedules page will join it under `/admin`. |
+| `/admin/staff` | `StaffPage` | Administrators add, edit, deactivate and reactivate staff accounts. |
 | `/waiting-room` | `WaitingRoomPage` | Anyone can view the [public feed](../api-specification.md#live-views) from `/api/display`. It shows only called ticket numbers and rooms. |
 
 ## Navigation rules

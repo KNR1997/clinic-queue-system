@@ -9,7 +9,10 @@ The [four-person team](../01-project-initiation/feasibility-study.md) has [14 we
 | Area | Technology | Why it fits the clinic |
 | --- | --- | --- |
 | Frontend | React.js and TypeScript | Reuse ticket and schedule components across the [screens](ui-ux/README.md). TypeScript helps catch mismatches in ticket fields and states during development. |
+| Interface components | Ant Design | Use ready-made tables, forms and date pickers for the staff and patient screens. |
+| Frontend data | TanStack Query and axios | Load, cache and refresh API data, and handle request errors in one place. |
 | Frontend tooling | Vite | Run the React interface locally and build the files for deployment. |
+| Frontend testing | Vitest, Testing Library and MSW | Test pages the way a user operates them, with fake API replies. |
 | Backend | Python and FastAPI | Group [API endpoints](api-specification.md) by feature and keep queue calculations in independently testable Python functions. |
 | Validation | Pydantic | Check request fields and define exactly what each response can contain. The public display needs only the called ticket number and room. |
 | Database | PostgreSQL | Enforce one active booking per doctor and slot. Use transactions to keep each ticket change and its event together. |
