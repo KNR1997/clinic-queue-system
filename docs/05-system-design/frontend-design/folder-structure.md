@@ -7,9 +7,9 @@ frontend/
 ├── src/
 │   ├── main.tsx                  # Mount the React application
 │   ├── App.tsx                   # Wrap the routes in the theme, data and sign-in providers
-│   ├── router/                   # Paths, sidebar menu and RequireAuth
-│   ├── layouts/                  # Sidebar and header shared by signed-in pages
-│   ├── pages/                    # Not found, error and loading screens
+│   ├── router/                   # Paths, sidebar menus, RequireAuth and RequireRole
+│   ├── layouts/                  # PatientLayout for phones, StaffLayout with a sidebar
+│   ├── pages/                    # Not found, error, loading and coming soon screens
 │   ├── theme/                    # Colors and light or dark mode
 │   ├── lib/
 │   │   ├── http.ts               # Shared axios client, errors and expired sessions
@@ -21,7 +21,6 @@ frontend/
 │   │   │   ├── api.ts            # Requests to the API
 │   │   │   ├── types.ts          # Request and response types
 │   │   │   └── auth.test.tsx
-│   │   ├── home/                 # Placeholder until each role has a page
 │   │   ├── patient/              # PatientDashboard, BookingForm and TicketCard
 │   │   ├── reception/            # ReceptionistDashboard, WalkInForm and ReceptionActions
 │   │   ├── doctor/               # DoctorDashboard and ConsultationControls
@@ -35,13 +34,13 @@ frontend/
 └── vite.config.ts                # Forwards /api to the backend during development
 ```
 
-The `patient/`, `reception/`, `doctor/`, `admin/`, `waiting-room/` and `shared/` folders are planned. Some names in the other frontend documents differ from the code.
+The `waiting-room/` and `shared/` folders are planned. The `patient/`, `reception/`, `doctor/` and `admin/` folders hold only a placeholder dashboard so far. Some names in the other frontend documents differ from the code.
 
 | Name in the designs | In the code |
 | --- | --- |
 | `SessionProvider` | `AuthProvider` |
 | `AppRoutes` | `router/index.tsx` |
-| `RoleGate` | `RequireAuth`, which checks sign-in only until role checks are added |
+| `RoleGate` | `RequireAuth` checks the sign-in, then `RequireRole` checks the role |
 | `AuthPage` | `SignInPage`, with separate pages planned for registration and reset |
 
 ## Conventions

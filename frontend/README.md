@@ -25,7 +25,9 @@ Open http://127.0.0.1:5173. Vite forwards every `/api` request to the backend on
 ## Add a page
 
 1. Create `src/features/<name>/<Name>Page.tsx` with a default export.
-2. Add it to `src/router/lazyPages.ts` and `src/router/index.tsx`.
-3. Add a menu entry in `src/router/navigation.tsx`.
+2. Add it to `src/router/lazyPages.ts`, then to the right role's group in `src/router/index.tsx`. Start its path with that role's path, such as `/admin/staff`.
+3. For staff, add a menu entry in `src/router/navigation.tsx`.
+
+`RequireRole` only hides pages. The backend must check the role on every request.
 
 Put API calls in the feature's `api.ts`, and use `getErrorMessage` from `src/lib/http.ts` to show errors. Add matching fake replies to `src/test/handlers.ts`.

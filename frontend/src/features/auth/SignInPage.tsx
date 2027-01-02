@@ -5,6 +5,7 @@ import { Navigate, useLocation } from 'react-router'
 import { APP_TITLE } from '@/appTitle'
 import { getErrorMessage } from '@/lib/http'
 import { PageLoader } from '@/pages/PageLoader'
+import { homePaths } from '@/router/homePaths'
 import { useAuth } from './AuthContext'
 import type { Credentials } from './types'
 
@@ -17,9 +18,11 @@ export default function SignInPage() {
 
   if (isRestoring) return <PageLoader />
   if (user) {
-    // Return to the page that asked for the sign-in.
-    const from = (location.state as { from?: string } | null)?.from ?? '/'
-    return <Navigate to={from} replace />
+    // Return to the page that asked for the sign-in, unless it belongs to another role. On a
+    // shared computer, the last person to sign out may have had a different one.
+    const home = homePaths[user.role]
+    const from = (location.state as { from?: string } | null)?.from
+    return <Navigate to={from?.startsWith(home) ? from : home} replace />
   }
 
   const onFinish = async (credentials: Credentials) => {

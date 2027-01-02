@@ -6,7 +6,7 @@ import { ADMIN, CREDENTIALS, signInAs } from '@/test/handlers'
 import { renderApp } from '@/test/renderApp'
 import { server } from '@/test/server'
 
-const welcome = { name: 'Welcome, Asha Admin' }
+const adminPage = { name: 'Administration' }
 const signInButton = { name: 'Sign in' }
 
 async function submitSignIn(password: string) {
@@ -18,16 +18,16 @@ async function submitSignIn(password: string) {
 
 async function clickSignOut() {
   const user = userEvent.setup()
-  await user.click(await screen.findByRole('button', { name: /Asha Admin|user/ }))
+  await user.click(await screen.findByRole('button', { name: 'Account: Asha Admin' }))
   await user.click(await screen.findByText('Sign out'))
 }
 
 describe('signing in', () => {
   it('returns to the page the user asked for', async () => {
-    const { router } = renderApp('/?day=monday')
+    const { router } = renderApp('/admin?day=monday')
     await submitSignIn(CREDENTIALS.password)
 
-    expect(await screen.findByRole('heading', welcome)).toBeInTheDocument()
+    expect(await screen.findByRole('heading', adminPage)).toBeInTheDocument()
     expect(router.state.location.search).toBe('?day=monday')
   })
 
@@ -43,7 +43,7 @@ describe('signing in', () => {
     signInAs(ADMIN)
     renderApp('/')
 
-    expect(await screen.findByRole('heading', welcome)).toBeInTheDocument()
+    expect(await screen.findByRole('heading', adminPage)).toBeInTheDocument()
   })
 })
 
@@ -66,7 +66,7 @@ describe('signing out', () => {
     await clickSignOut()
 
     expect(await screen.findByText(/You are still signed in/)).toBeInTheDocument()
-    expect(screen.getByRole('heading', welcome)).toBeInTheDocument()
+    expect(screen.getByRole('heading', adminPage)).toBeInTheDocument()
   })
 })
 
@@ -76,7 +76,7 @@ describe('losing access', () => {
   it('goes to sign-in when the session has expired', async () => {
     server.use(mock.get('/api/staff', () => new HttpResponse(null, { status: 401 })))
     renderApp('/')
-    await screen.findByRole('heading', welcome)
+    await screen.findByRole('heading', adminPage)
 
     await act(() => http.get('/staff').catch(() => {}))
 
@@ -93,6 +93,6 @@ describe('losing access', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Try again' }))
 
-    expect(await screen.findByRole('heading', welcome)).toBeInTheDocument()
+    expect(await screen.findByRole('heading', adminPage)).toBeInTheDocument()
   })
 })

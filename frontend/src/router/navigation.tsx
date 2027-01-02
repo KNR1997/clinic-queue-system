@@ -1,16 +1,17 @@
-import { HomeOutlined } from '@ant-design/icons'
+import { CalendarOutlined, HomeOutlined, TeamOutlined } from '@ant-design/icons'
 import type { ReactNode } from 'react'
 
 export interface NavItem {
   path: string
   label: string
-  icon?: ReactNode
-  children?: NavItem[]
+  icon: ReactNode
 }
 
-/**
- * Sidebar menu definition. To add a page:
- *   1. add an entry here
- *   2. add the matching route in router/index.tsx
- */
-export const navItems: NavItem[] = [{ path: '/', label: 'Home', icon: <HomeOutlined /> }]
+/** Sidebar menu for each staff role. Every path also needs a route in router/index.tsx. */
+export const receptionNav: NavItem[] = [
+  { path: '/reception', label: 'Reception', icon: <TeamOutlined /> },
+]
+export const doctorNav: NavItem[] = [
+  { path: '/doctor', label: 'My queue', icon: <CalendarOutlined /> },
+]
+export const adminNav: NavItem[] = [{ path: '/admin', label: 'Home', icon: <HomeOutlined /> }]
