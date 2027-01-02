@@ -1,6 +1,8 @@
 import { hasStatus, http } from '@/lib/http'
 import type { Credentials, SessionUser } from './types'
 
+export const currentUserKey = ['currentUser'] as const
+
 export const authApi = {
   signIn: (credentials: Credentials) =>
     http.post<SessionUser>('/sessions', credentials).then((r) => r.data),

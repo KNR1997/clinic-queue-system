@@ -24,6 +24,15 @@ export function hasStatus(error: unknown, status: number) {
   return axios.isAxiosError(error) && error.response?.status === status
 }
 
+/** Gets the problem with each field when the server rejects the input. */
+export function getFieldErrors(error: unknown) {
+  if (!axios.isAxiosError<{ errors?: { field: string; message: string }[] }>(error)) return []
+  return (error.response?.data?.errors ?? []).map(({ field, message }) => ({
+    name: field,
+    errors: [message],
+  }))
+}
+
 /** Gets a message to show the user from a failed request. */
 export function getErrorMessage(error: unknown, fallback = 'Something went wrong. Try again.') {
   if (axios.isAxiosError<{ detail?: string }>(error)) {

@@ -1,15 +1,15 @@
-import { createBrowserRouter, type RouteObject } from 'react-router'
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router'
 import { PatientLayout } from '@/layouts/PatientLayout'
 import { StaffLayout } from '@/layouts/StaffLayout'
 import { RouteError } from '@/pages/RouteError'
 import { HomeRedirect } from './HomeRedirect'
 import {
-  AdminDashboard,
   DoctorDashboard,
   NotFoundPage,
   PatientDashboard,
   ReceptionistDashboard,
   SignInPage,
+  StaffPage,
 } from './lazyPages'
 import { adminNav, doctorNav, receptionNav } from './navigation'
 import { RequireAuth } from './RequireAuth'
@@ -56,7 +56,10 @@ export const routes: RouteObject[] = [
             children: [
               {
                 element: <StaffLayout navItems={adminNav} />,
-                children: [{ path: '/admin', element: <AdminDashboard /> }],
+                children: [
+                  { path: '/admin', element: <Navigate to="/admin/staff" replace /> },
+                  { path: '/admin/staff', element: <StaffPage /> },
+                ],
               },
             ],
           },

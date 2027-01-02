@@ -8,5 +8,5 @@ export const ReceptionistDashboard = lazy(
   () => import('@/features/reception/ReceptionistDashboard'),
 )
 export const DoctorDashboard = lazy(() => import('@/features/doctor/DoctorDashboard'))
-export const AdminDashboard = lazy(() => import('@/features/admin/AdminDashboard'))
+export const StaffPage = lazy(() => import('@/features/admin/StaffPage'))
 export const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))

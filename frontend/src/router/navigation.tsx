@@ -1,4 +1,4 @@
-import { CalendarOutlined, HomeOutlined, TeamOutlined } from '@ant-design/icons'
+import { CalendarOutlined, IdcardOutlined, TeamOutlined } from '@ant-design/icons'
 import type { ReactNode } from 'react'
 
 export interface NavItem {
@@ -14,4 +14,6 @@ export const receptionNav: NavItem[] = [
 export const doctorNav: NavItem[] = [
   { path: '/doctor', label: 'My queue', icon: <CalendarOutlined /> },
 ]
-export const adminNav: NavItem[] = [{ path: '/admin', label: 'Home', icon: <HomeOutlined /> }]
+export const adminNav: NavItem[] = [
+  { path: '/admin/staff', label: 'Staff', icon: <IdcardOutlined /> },
+]

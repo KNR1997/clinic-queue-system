@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup, configure } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll } from 'vitest'
-import { signInAs } from './handlers'
+import { resetFakeBackend } from './handlers'
 import { server } from './server'
 
 // Lazy route chunks can exceed the 1s default on a cold run.
@@ -33,7 +33,7 @@ beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 afterEach(() => {
   cleanup()
   server.resetHandlers()
-  signInAs(null)
+  resetFakeBackend()
   localStorage.clear()
 })
 afterAll(() => server.close())

@@ -4,23 +4,23 @@ import type { Role } from '@/features/auth/types'
 import { CREDENTIALS, signInAs } from '@/test/handlers'
 import { renderApp } from '@/test/renderApp'
 
-const areas: { role: Role; path: string; title: string }[] = [
+const areas: { role: Role; path: string; title: string; start?: string }[] = [
   { role: 'Patient', path: '/patient', title: 'My visits' },
   { role: 'Receptionist', path: '/reception', title: 'Reception' },
   { role: 'Doctor', path: '/doctor', title: 'My queue' },
-  { role: 'Admin', path: '/admin', title: 'Administration' },
+  { role: 'Admin', path: '/admin', start: '/admin/staff', title: 'Staff' },
 ]
 
 const signInWithRole = (role: Role) => signInAs({ name: `Test ${role}`, role, doctor_id: null })
 
-describe.each(areas)('a signed-in $role', ({ role, path, title }) => {
+describe.each(areas)('a signed-in $role', ({ role, path, title, start = path }) => {
   beforeEach(() => signInWithRole(role))
 
   it('starts on their own page', async () => {
     const { router } = renderApp('/')
 
     expect(await screen.findByRole('heading', { name: title })).toBeInTheDocument()
-    expect(router.state.location.pathname).toBe(path)
+    expect(router.state.location.pathname).toBe(start)
   })
 
   it.each(areas.filter((area) => area.role !== role).map((area) => area.path))(
@@ -29,7 +29,7 @@ describe.each(areas)('a signed-in $role', ({ role, path, title }) => {
       const { router } = renderApp(otherPath)
 
       expect(await screen.findByRole('heading', { name: title })).toBeInTheDocument()
-      expect(router.state.location.pathname).toBe(path)
+      expect(router.state.location.pathname).toBe(start)
       expect(await screen.findByText('You do not have access to that page.')).toBeInTheDocument()
     },
   )
@@ -49,8 +49,8 @@ it('ignores the last page when the next person has another role', async () => {
   await user.type(screen.getByLabelText('Password'), CREDENTIALS.password)
   await user.click(screen.getByRole('button', { name: 'Sign in' }))
 
-  expect(await screen.findByRole('heading', { name: 'Administration' })).toBeInTheDocument()
-  expect(router.state.location.pathname).toBe('/admin')
+  expect(await screen.findByRole('heading', { name: 'Staff' })).toBeInTheDocument()
+  expect(router.state.location.pathname).toBe('/admin/staff')
   expect(screen.queryByText('You do not have access to that page.')).not.toBeInTheDocument()
 })
 

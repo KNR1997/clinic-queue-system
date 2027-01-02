@@ -6,7 +6,7 @@ import { ADMIN, CREDENTIALS, signInAs } from '@/test/handlers'
 import { renderApp } from '@/test/renderApp'
 import { server } from '@/test/server'
 
-const adminPage = { name: 'Administration' }
+const adminPage = { name: 'Staff' }
 const signInButton = { name: 'Sign in' }
 
 async function submitSignIn(password: string) {
@@ -24,7 +24,7 @@ async function clickSignOut() {
 
 describe('signing in', () => {
   it('returns to the page the user asked for', async () => {
-    const { router } = renderApp('/admin?day=monday')
+    const { router } = renderApp('/admin/staff?day=monday')
     await submitSignIn(CREDENTIALS.password)
 
     expect(await screen.findByRole('heading', adminPage)).toBeInTheDocument()
@@ -74,9 +74,9 @@ describe('losing access', () => {
   beforeEach(() => signInAs(ADMIN))
 
   it('goes to sign-in when the session has expired', async () => {
-    server.use(mock.get('/api/staff', () => new HttpResponse(null, { status: 401 })))
     renderApp('/')
     await screen.findByRole('heading', adminPage)
+    server.use(mock.get('/api/staff', () => new HttpResponse(null, { status: 401 })))
 
     await act(() => http.get('/staff').catch(() => {}))
 

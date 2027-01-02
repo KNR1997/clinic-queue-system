@@ -1,4 +1,5 @@
 import { http, HttpResponse } from 'msw'
+import type { NewStaffMember, StaffChanges, StaffMember } from '@/features/admin/types'
 import type { Credentials, SessionUser } from '@/features/auth/types'
 
 /** Fake backend for tests. Keep its replies the same as the real API. */
@@ -8,11 +9,42 @@ export const CREDENTIALS: Credentials = { email: 'asha@example.com', password: '
 // Stands in for the session cookie.
 let signedIn: SessionUser | null = null
 
+const STAFF: StaffMember[] = [
+  {
+    user_id: 1,
+    name: 'Asha Admin',
+    email: 'asha@example.com',
+    role: 'Admin',
+    active: true,
+    doctor_id: null,
+    room: null,
+  },
+  {
+    user_id: 2,
+    name: 'Dr Silva',
+    email: 'silva@example.com',
+    role: 'Doctor',
+    active: true,
+    doctor_id: 1,
+    room: '3',
+  },
+]
+let staff = STAFF
+
+export function resetFakeBackend() {
+  signedIn = null
+  staff = STAFF
+}
+
 export function signInAs(user: SessionUser | null) {
   signedIn = user
 }
 
 const notSignedIn = () => HttpResponse.json({ detail: 'Sign in to continue' }, { status: 401 })
+
+const emailTaken = (email: string | undefined, userId?: number) =>
+  staff.some((member) => member.email === email && member.user_id !== userId)
+const conflict = (detail: string) => HttpResponse.json({ detail }, { status: 409 })
 
 export const handlers = [
   http.post('/api/sessions', async ({ request }) => {
@@ -30,5 +62,35 @@ export const handlers = [
     if (!signedIn) return notSignedIn()
     signedIn = null
     return new HttpResponse(null, { status: 204 })
+  }),
+
+  http.get('/api/staff', () => HttpResponse.json(staff)),
+
+  http.post('/api/staff', async ({ request }) => {
+    const { name, email, role, room } = (await request.json()) as NewStaffMember
+    if (emailTaken(email)) return conflict('This email is already registered')
+    const member: StaffMember = {
+      user_id: staff.length + 1,
+      name,
+      email,
+      role,
+      active: true,
+      doctor_id: role === 'Doctor' ? 2 : null,
+      room: room ?? null,
+    }
+    staff = [...staff, member]
+    return HttpResponse.json(member, { status: 201 })
+  }),
+
+  http.patch('/api/staff/:userId', async ({ request, params }) => {
+    const userId = Number(params.userId)
+    const changes = (await request.json()) as StaffChanges
+    if (emailTaken(changes.email, userId)) return conflict('This email is already registered')
+    if (userId === 1 && changes.active === false) {
+      return conflict('You cannot remove your own admin access')
+    }
+    staff = staff.map((member) => (member.user_id === userId ? { ...member, ...changes } : member))
+    if (userId === 1 && signedIn && changes.name) signedIn = { ...signedIn, name: changes.name }
+    return HttpResponse.json(staff.find((member) => member.user_id === userId))
   }),
 ]

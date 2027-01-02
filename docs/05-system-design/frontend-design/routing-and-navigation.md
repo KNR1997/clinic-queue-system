@@ -1,6 +1,6 @@
 # Clinic Queue System — Routing and Navigation
 
-These proposed [React Router](architecture.md) paths cover [demo stories US-01 to US-13](../../03-requirements/user-stories.md). Each signed-in role has one dashboard. The waiting room opens directly without signing in.
+These proposed [React Router](architecture.md) paths cover [demo stories US-01 to US-13](../../03-requirements/user-stories.md). Each signed-in role has its own starting page. The waiting room opens directly without signing in.
 
 ![Home and dashboard links lead to sign-in or the user's own dashboard. Registration and password reset return to sign-in. The public waiting room opens separately.](routing-and-navigation.svg)
 
@@ -15,7 +15,8 @@ These proposed [React Router](architecture.md) paths cover [demo stories US-01 t
 | `/patient` | `PatientDashboard` | Patients book a slot, cancel a booking or track their own tickets. |
 | `/reception` | `ReceptionistDashboard` | Receptionists select a doctor, check in patients, add walk-ins, mark urgent tickets, record missed calls and cancel waiting tickets. |
 | `/doctor` | `DoctorDashboard` | Doctors see their own queue, call the next patient and start or finish a visit. |
-| `/admin` | `AdminDashboard` | Administrators manage staff accounts and edit doctors’ schedules. |
+| `/admin` | — | Open `/admin/staff`. A schedules page will join it under `/admin`. |
+| `/admin/staff` | `StaffPage` | Administrators add, edit, deactivate and reactivate staff accounts. |
 | `/waiting-room` | `WaitingRoomPage` | Anyone can view the [public feed](../api-specification.md#live-views) from `/api/display`. It shows only called ticket numbers and rooms. |
 
 ## Navigation rules

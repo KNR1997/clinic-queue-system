@@ -1,17 +1,16 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useMemo, type ReactNode } from 'react'
 import { onSessionEnded } from '@/lib/http'
-import { authApi } from './api'
+import { authApi, currentUserKey } from './api'
 import { AuthContext, type AuthContextValue } from './AuthContext'
 import type { Credentials } from './types'
-
-const currentUserKey = ['currentUser'] as const
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
 
   // JavaScript cannot read the session cookie, so ask the server who is signed in.
-  const { data, isPending, isError, refetch } = useQuery({
+  // A failed check after that keeps the known user, so only the first one counts as an error.
+  const { data, isPending, isLoadingError, refetch } = useQuery({
     queryKey: currentUserKey,
     queryFn: authApi.currentUser,
     retry: false,
@@ -42,12 +41,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       user: data ?? null,
       isRestoring: isPending,
-      restoreFailed: isError,
+      restoreFailed: isLoadingError,
       retryRestore: () => void refetch(),
       signIn,
       signOut,
     }),
-    [data, isPending, isError, refetch, signIn, signOut],
+    [data, isPending, isLoadingError, refetch, signIn, signOut],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

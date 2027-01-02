@@ -24,7 +24,7 @@ frontend/
 │   │   ├── patient/              # PatientDashboard, BookingForm and TicketCard
 │   │   ├── reception/            # ReceptionistDashboard, WalkInForm and ReceptionActions
 │   │   ├── doctor/               # DoctorDashboard and ConsultationControls
-│   │   ├── admin/                # AdminDashboard, StaffManager and ScheduleEditor
+│   │   ├── admin/                # StaffPage and StaffForm, with ScheduleEditor to come
 │   │   └── waiting-room/         # WaitingRoomPage and CalledTicketBoard
 │   ├── shared/                   # DoctorSelector, QueueTable, ConnectionStatus and useLiveView
 │   └── test/                     # Test setup and fake API replies
@@ -34,13 +34,14 @@ frontend/
 └── vite.config.ts                # Forwards /api to the backend during development
 ```
 
-The `waiting-room/` and `shared/` folders are planned. The `patient/`, `reception/`, `doctor/` and `admin/` folders hold only a placeholder dashboard so far. Some names in the other frontend documents differ from the code.
+The `waiting-room/` and `shared/` folders are planned. The `patient/`, `reception/` and `doctor/` folders hold only a placeholder dashboard so far. Some names in the other frontend documents differ from the code.
 
 | Name in the designs | In the code |
 | --- | --- |
 | `SessionProvider` | `AuthProvider` |
 | `AppRoutes` | `router/index.tsx` |
 | `RoleGate` | `RequireAuth` checks the sign-in, then `RequireRole` checks the role |
+| `AdminDashboard` | `StaffPage`, with a separate page planned for schedules |
 | `AuthPage` | `SignInPage`, with separate pages planned for registration and reset |
 
 ## Conventions
